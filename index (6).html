@@ -1,0 +1,2417 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Kourt — Premium Sports Booking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F5F1;
+  --bg-soft:#EFEEE9;
+  --surface:#FFFFFF;
+  --surface-2:#FBFAF7;
+  --text:#12151A;
+  --text-soft:#4B4F58;
+  --text-mute:#80838C;
+  --border:rgba(18,21,26,.09);
+  --border-strong:rgba(18,21,26,.16);
+  --accent:#3A4DF0;
+  --accent-ink:#1F2AA8;
+  --accent-soft:rgba(58,77,240,.10);
+  --live:#17A667;
+  --live-soft:rgba(23,166,103,.12);
+  --gold:#E2A123;
+  --danger:#E4483C;
+  --shadow-sm:0 2px 10px rgba(18,21,26,.05);
+  --shadow-md:0 12px 32px rgba(18,21,26,.09);
+  --shadow-lg:0 24px 64px rgba(18,21,26,.14);
+  --glass-bg:rgba(255,255,255,.62);
+  --glass-border:rgba(255,255,255,.5);
+  --radius-s:12px;
+  --radius-m:20px;
+  --radius-l:28px;
+  --radius-xl:36px;
+  --header-h:84px;
+  --ff-disp:'Space Grotesk','Cairo',sans-serif;
+  --ff-body:'Inter','Cairo',sans-serif;
+}
+html.dark{
+  --bg:#08090C;
+  --bg-soft:#0F1114;
+  --surface:#15171C;
+  --surface-2:#1A1D23;
+  --text:#F3F3F1;
+  --text-soft:#C2C4CA;
+  --text-mute:#82858E;
+  --border:rgba(255,255,255,.09);
+  --border-strong:rgba(255,255,255,.16);
+  --accent:#6E7DFF;
+  --accent-ink:#C7CDFF;
+  --accent-soft:rgba(110,125,255,.16);
+  --live:#2BD48B;
+  --live-soft:rgba(43,212,139,.14);
+  --gold:#F0B94A;
+  --shadow-sm:0 2px 12px rgba(0,0,0,.35);
+  --shadow-md:0 16px 40px rgba(0,0,0,.5);
+  --shadow-lg:0 30px 80px rgba(0,0,0,.6);
+  --glass-bg:rgba(21,23,28,.55);
+  --glass-border:rgba(255,255,255,.08);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--ff-body);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  transition:background .5s ease, color .5s ease;
+  min-height:100vh;
+}
+body.lang-ar{font-family:'Cairo','Inter',sans-serif;}
+[dir="rtl"] body{font-family:'Cairo','Inter',sans-serif;}
+h1,h2,h3,h4{font-family:var(--ff-disp); font-weight:700; letter-spacing:-.02em; line-height:1.08;}
+[dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3,[dir="rtl"] h4{font-family:'Cairo',sans-serif; font-weight:800; letter-spacing:0;}
+img{max-width:100%; display:block;}
+a{color:inherit; text-decoration:none;}
+button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit;}
+input,select{font-family:inherit; color:inherit;}
+ul{list-style:none;}
+.container{max-width:1360px; margin:0 auto; padding:0 32px;}
+::selection{background:var(--accent); color:#fff;}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:6px;}
+::-webkit-scrollbar{width:10px; height:10px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border-strong); border-radius:10px;}
+
+#themeReveal{
+  position:fixed; inset:0; z-index:99998; pointer-events:none;
+  clip-path:circle(0% at 50% 50%);
+  background:var(--bg);
+}
+#themeReveal.animating{transition:clip-path .68s cubic-bezier(.65,0,.35,1);}
+
+.promo-bar{
+  background:linear-gradient(90deg,var(--accent),#7C4DFF);
+  color:#fff; text-align:center; font-size:13px; font-weight:600;
+  padding:9px 16px; position:relative; overflow:hidden; letter-spacing:.01em;
+}
+.promo-bar span{display:inline-flex; align-items:center; gap:8px; animation:promoFloat 3.4s ease-in-out infinite;}
+@keyframes promoFloat{0%,100%{transform:translateY(0)} 50%{transform:translateY(-2px)}}
+.promo-bar .dot{width:6px; height:6px; border-radius:50%; background:#fff; animation:pulseDot 1.6s ease-in-out infinite;}
+@keyframes pulseDot{0%,100%{opacity:1; transform:scale(1)} 50%{opacity:.4; transform:scale(1.4)}}
+
+header.site-header{
+  position:sticky; top:0; z-index:500; padding:18px 0 0;
+  transition:padding .4s ease;
+}
+header.site-header.scrolled{padding:10px 0 0;}
+.header-shell{
+  max-width:1360px; margin:0 auto; padding:0 24px;
+}
+.header-capsule{
+  display:flex; align-items:center; justify-content:space-between; gap:18px;
+  background:var(--glass-bg);
+  backdrop-filter:blur(22px) saturate(160%);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);
+  border:1px solid var(--glass-border);
+  border-radius:100px;
+  padding:11px 14px 11px 22px;
+  box-shadow:var(--shadow-sm);
+  transition:box-shadow .4s ease, border-radius .4s ease, background .4s ease;
+}
+[dir="rtl"] .header-capsule{padding:11px 22px 11px 14px;}
+header.site-header.scrolled .header-capsule{box-shadow:var(--shadow-md);}
+.brand{display:flex; align-items:center; gap:10px; font-family:var(--ff-disp); font-weight:700; font-size:21px;}
+[dir="rtl"] .brand{font-family:'Cairo',sans-serif; font-weight:800;}
+.brand-mark{
+  width:38px; height:38px; border-radius:12px;
+  background:linear-gradient(135deg,var(--accent),#7C4DFF);
+  display:flex; align-items:center; justify-content:center; color:#fff;
+  font-size:18px; box-shadow:0 6px 16px rgba(58,77,240,.35);
+}
+.main-nav{display:flex; align-items:center; gap:2px;}
+.main-nav a{
+  padding:10px 16px; font-size:14.5px; font-weight:600; border-radius:100px;
+  color:var(--text-soft); transition:.25s; white-space:nowrap; position:relative;
+}
+.main-nav a:hover{color:var(--text); background:var(--bg-soft);}
+.main-nav a.active{color:var(--text); background:var(--accent-soft);}
+.header-actions{display:flex; align-items:center; gap:6px;}
+.icon-btn{
+  width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  color:var(--text); transition:.25s; position:relative; flex-shrink:0;
+}
+.icon-btn:hover{background:var(--bg-soft);}
+.icon-btn svg{width:19px; height:19px;}
+.badge-dot{
+  position:absolute; top:8px; inset-inline-end:8px; width:8px; height:8px; border-radius:50%;
+  background:var(--danger); border:2px solid var(--surface);
+}
+.lang-switch{
+  display:flex; align-items:center; gap:0; font-size:12.5px; font-weight:700; border:1px solid var(--border-strong);
+  border-radius:100px; overflow:hidden; height:38px;
+}
+.lang-switch button{padding:0 13px; height:100%; color:var(--text-mute); transition:.25s;}
+.lang-switch button.active{background:var(--text); color:var(--bg);}
+html.dark .lang-switch button.active{background:var(--accent); color:#fff;}
+.theme-toggle{
+  width:42px; height:42px; border-radius:50%; border:1px solid var(--border-strong);
+  display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;
+}
+.theme-toggle svg{width:18px; height:18px; transition:transform .5s cubic-bezier(.65,0,.35,1), opacity .3s;}
+.icon-sun{position:absolute;}
+.icon-moon{position:absolute;}
+html:not(.dark) .icon-moon{opacity:0; transform:rotate(90deg) scale(.4);}
+html:not(.dark) .icon-sun{opacity:1; transform:rotate(0) scale(1);}
+html.dark .icon-sun{opacity:0; transform:rotate(-90deg) scale(.4);}
+html.dark .icon-moon{opacity:1; transform:rotate(0) scale(1);}
+.profile-btn{
+  width:42px; height:42px; border-radius:50%; overflow:hidden; border:2px solid var(--border-strong); flex-shrink:0;
+}
+.profile-btn img{width:100%; height:100%; object-fit:cover;}
+.burger-btn{display:none; width:42px; height:42px; border-radius:50%; align-items:center; justify-content:center;}
+.burger-btn svg{width:20px; height:20px;}
+
+.mobile-drawer{
+  position:fixed; inset:0; z-index:900; visibility:hidden;
+}
+.mobile-drawer.open{visibility:visible;}
+.mobile-drawer-backdrop{
+  position:absolute; inset:0; background:rgba(8,9,12,.5); backdrop-filter:blur(4px);
+  opacity:0; transition:opacity .35s ease;
+}
+.mobile-drawer.open .mobile-drawer-backdrop{opacity:1;}
+.mobile-drawer-panel{
+  position:absolute; top:0; inset-inline-end:0; height:100%; width:min(340px,85vw);
+  background:var(--surface); box-shadow:var(--shadow-lg);
+  padding:28px 22px; display:flex; flex-direction:column; gap:6px;
+  transform:translateX(105%); transition:transform .45s cubic-bezier(.65,0,.35,1);
+}
+[dir="rtl"] .mobile-drawer-panel{transform:translateX(-105%);}
+.mobile-drawer.open .mobile-drawer-panel{transform:translateX(0);}
+.mobile-drawer-panel a{padding:15px 6px; font-size:17px; font-weight:700; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;}
+.mobile-drawer-close{align-self:flex-end; width:40px; height:40px; border-radius:50%; background:var(--bg-soft); display:flex; align-items:center; justify-content:center; margin-bottom:12px;}
+.mobile-drawer-close svg{width:18px; height:18px;}
+
+.search-overlay{
+  position:fixed; inset:0; z-index:950; display:flex; align-items:flex-start; justify-content:center;
+  visibility:hidden;
+}
+.search-overlay.open{visibility:visible;}
+.search-overlay-bg{
+  position:absolute; inset:0; background:rgba(8,9,12,.55); backdrop-filter:blur(6px);
+  opacity:0; transition:opacity .4s ease;
+}
+.search-overlay.open .search-overlay-bg{opacity:1;}
+.search-panel{
+  position:relative; width:min(720px,92vw); margin-top:min(11vh,110px);
+  background:var(--surface); border-radius:var(--radius-l); box-shadow:var(--shadow-lg);
+  padding:34px; opacity:0; transform:translateY(-24px) scale(.97);
+  transition:opacity .4s cubic-bezier(.2,.9,.3,1), transform .4s cubic-bezier(.2,.9,.3,1);
+  max-height:80vh; overflow:auto;
+}
+.search-overlay.open .search-panel{opacity:1; transform:translateY(0) scale(1);}
+.search-panel-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:22px;}
+.search-panel-head h3{font-size:22px;}
+.search-close{width:38px; height:38px; border-radius:50%; background:var(--bg-soft); display:flex; align-items:center; justify-content:center;}
+.search-close svg{width:16px; height:16px;}
+.search-main-input{
+  display:flex; align-items:center; gap:12px; background:var(--bg-soft); border-radius:100px;
+  padding:16px 22px; border:1px solid transparent; transition:.25s;
+}
+.search-main-input:focus-within{border-color:var(--accent); background:var(--surface); box-shadow:0 0 0 4px var(--accent-soft);}
+.search-main-input svg{width:20px; height:20px; color:var(--text-mute); flex-shrink:0;}
+.search-main-input input{flex:1; background:transparent; border:none; outline:none; font-size:16px; color:var(--text);}
+.search-filters-row{display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px;}
+.search-mini-field{background:var(--bg-soft); border-radius:16px; padding:12px 16px;}
+.search-mini-field label{display:block; font-size:11.5px; font-weight:700; color:var(--text-mute); text-transform:uppercase; letter-spacing:.05em; margin-bottom:4px;}
+.search-mini-field select,.search-mini-field input{width:100%; background:transparent; border:none; outline:none; font-size:14.5px; font-weight:600; color:var(--text);}
+.search-quick-tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;}
+.chip{
+  padding:9px 16px; border-radius:100px; background:var(--bg-soft); font-size:13.5px; font-weight:600;
+  border:1px solid transparent; transition:.2s; color:var(--text-soft);
+}
+.chip:hover{border-color:var(--border-strong);}
+.chip.active{background:var(--text); color:var(--bg);}
+html.dark .chip.active{background:var(--accent); color:#fff;}
+.search-results-list{margin-top:22px; display:flex; flex-direction:column; gap:10px;}
+.search-result-item{
+  display:flex; align-items:center; gap:14px; padding:12px; border-radius:16px; transition:.2s;
+}
+.search-result-item:hover{background:var(--bg-soft);}
+.search-result-item img{width:58px; height:58px; border-radius:12px; object-fit:cover; flex-shrink:0;}
+.search-result-info h4{font-size:15px; font-family:var(--ff-body); font-weight:700; margin-bottom:2px;}
+[dir="rtl"] .search-result-info h4{font-family:'Cairo',sans-serif;}
+.search-result-info p{font-size:12.5px; color:var(--text-mute);}
+.search-empty{padding:30px 10px; text-align:center; color:var(--text-mute); font-size:14px;}
+
+.notif-panel{
+  position:fixed; top:calc(var(--header-h) + 10px); inset-inline-end:24px; width:380px; max-width:92vw;
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-m); box-shadow:var(--shadow-lg);
+  z-index:850; opacity:0; visibility:hidden; transform:translateY(-16px) scale(.97); transform-origin:top right;
+  transition:opacity .3s ease, transform .3s cubic-bezier(.2,.9,.3,1), visibility .3s;
+  max-height:70vh; display:flex; flex-direction:column;
+}
+[dir="rtl"] .notif-panel{transform-origin:top left;}
+.notif-panel.open{opacity:1; visibility:visible; transform:translateY(0) scale(1);}
+.notif-head{padding:18px 20px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;}
+.notif-head h4{font-size:16px; font-family:var(--ff-body); font-weight:700;}
+[dir="rtl"] .notif-head h4{font-family:'Cairo',sans-serif;}
+.notif-list{overflow-y:auto; padding:8px;}
+.notif-item{display:flex; gap:12px; padding:13px; border-radius:14px; transition:.2s; cursor:pointer;}
+.notif-item:hover{background:var(--bg-soft);}
+.notif-item.unread{background:var(--accent-soft);}
+.notif-icon{width:38px; height:38px; border-radius:50%; background:var(--surface-2); display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--accent);}
+.notif-icon svg{width:17px; height:17px;}
+.notif-text h5{font-size:13.5px; font-weight:700; margin-bottom:3px;}
+.notif-text p{font-size:12.5px; color:var(--text-mute); line-height:1.5;}
+.notif-text span{font-size:11px; color:var(--text-mute); margin-top:4px; display:inline-block;}
+
+main{display:block;}
+.page{display:none;}
+.page.active{display:block; animation:pageIn .55s cubic-bezier(.2,.9,.3,1);}
+@keyframes pageIn{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:translateY(0)}}
+
+[data-reveal]{opacity:0; transform:translateY(28px); filter:blur(4px); transition:opacity .8s cubic-bezier(.2,.9,.3,1), transform .8s cubic-bezier(.2,.9,.3,1), filter .8s ease;}
+[data-reveal].revealed{opacity:1; transform:translateY(0); filter:blur(0);}
+[data-reveal="scale"]{transform:scale(.92) translateY(10px);}
+[data-reveal="scale"].revealed{transform:scale(1) translateY(0);}
+[data-reveal="left"]{transform:translateX(-36px); }
+[dir="rtl"] [data-reveal="left"]{transform:translateX(36px);}
+[data-reveal="left"].revealed{transform:translateX(0);}
+[data-reveal="right"]{transform:translateX(36px);}
+[dir="rtl"] [data-reveal="right"]{transform:translateX(-36px);}
+[data-reveal="right"].revealed{transform:translateX(0);}
+
+.hero{padding:56px 0 90px; position:relative; overflow:hidden;}
+.hero-grid{display:grid; grid-template-columns:1.05fr 1fr; gap:56px; align-items:center;}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border-radius:100px;
+  background:var(--accent-soft); color:var(--accent); font-size:13px; font-weight:700; margin-bottom:22px;
+}
+.eyebrow .dot{width:7px; height:7px; border-radius:50%; background:var(--live); animation:pulseDot 1.8s infinite;}
+.hero h1{font-size:clamp(40px,5.4vw,74px); margin-bottom:22px;}
+.hero h1 .accent-word{color:var(--accent); position:relative;}
+.hero-split-word{display:inline-block; opacity:0; transform:translateY(28px) rotateX(35deg); animation:wordIn .8s cubic-bezier(.2,.9,.3,1) forwards;}
+@keyframes wordIn{to{opacity:1; transform:translateY(0) rotateX(0);}}
+.hero p.lead{font-size:18.5px; color:var(--text-soft); max-width:520px; margin-bottom:34px; line-height:1.7; opacity:0; animation:fadeUp .7s .5s cubic-bezier(.2,.9,.3,1) forwards;}
+@keyframes fadeUp{from{opacity:0; transform:translateY(18px)} to{opacity:1; transform:translateY(0)}}
+.hero-cta-row{display:flex; gap:14px; flex-wrap:wrap; opacity:0; animation:fadeUp .7s .68s cubic-bezier(.2,.9,.3,1) forwards;}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:16px 30px; border-radius:100px;
+  font-weight:700; font-size:15px; transition:.3s cubic-bezier(.2,.9,.3,1); white-space:nowrap;
+}
+.btn svg{width:17px; height:17px;}
+.btn-primary{background:var(--text); color:var(--bg); box-shadow:0 10px 26px rgba(18,21,26,.18);}
+html.dark .btn-primary{background:var(--accent); box-shadow:0 10px 30px rgba(110,125,255,.3);}
+.btn-primary:hover{transform:translateY(-3px); box-shadow:0 16px 34px rgba(18,21,26,.24);}
+html.dark .btn-primary:hover{box-shadow:0 16px 40px rgba(110,125,255,.4);}
+.btn-ghost{background:var(--surface); color:var(--text); border:1.5px solid var(--border-strong);}
+.btn-ghost:hover{border-color:var(--text); transform:translateY(-3px);}
+.btn-block{width:100%;}
+.btn-sm{padding:11px 20px; font-size:13.5px;}
+.btn-accent{background:var(--accent); color:#fff; box-shadow:0 10px 26px rgba(58,77,240,.3);}
+.btn-accent:hover{transform:translateY(-3px); box-shadow:0 16px 34px rgba(58,77,240,.4);}
+.btn-danger-outline{border:1.5px solid var(--danger); color:var(--danger); background:transparent;}
+
+.hero-visual{position:relative; opacity:0; transform:scale(.92) translateY(20px); animation:heroImgIn 1s .3s cubic-bezier(.2,.9,.3,1) forwards;}
+@keyframes heroImgIn{to{opacity:1; transform:scale(1) translateY(0);}}
+.hero-img-frame{
+  position:relative; border-radius:var(--radius-xl); overflow:hidden; aspect-ratio:4/5; box-shadow:var(--shadow-lg);
+}
+.hero-img-frame img{width:100%; height:100%; object-fit:cover;}
+.hero-img-frame::after{
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 100%);
+}
+.float-card{
+  position:absolute; background:var(--glass-bg); backdrop-filter:blur(20px) saturate(160%); -webkit-backdrop-filter:blur(20px) saturate(160%);
+  border:1px solid var(--glass-border); border-radius:20px; padding:16px 18px; box-shadow:var(--shadow-md);
+  opacity:0; animation:floatIn .8s cubic-bezier(.2,.9,.3,1) forwards; z-index:5;
+}
+@keyframes floatIn{from{opacity:0; transform:translateY(20px) scale(.9)} to{opacity:1; transform:translateY(0) scale(1)}}
+.float-rating{top:8%; inset-inline-start:-8%; animation-delay:1.1s; display:flex; align-items:center; gap:10px;}
+.float-rating .stars{color:var(--gold); font-size:15px; letter-spacing:1px;}
+.float-rating .big{font-family:var(--ff-disp); font-size:24px; font-weight:700;}
+.float-rating small{display:block; color:var(--text-mute); font-size:11.5px; font-weight:600; margin-top:1px;}
+.float-stats{bottom:10%; inset-inline-end:-9%; animation-delay:1.3s; display:flex; gap:20px;}
+.float-stats .stat b{display:block; font-family:var(--ff-disp); font-size:22px; font-weight:700;}
+.float-stats .stat span{font-size:11px; color:var(--text-mute); font-weight:600;}
+.float-live{top:45%; inset-inline-start:-6%; animation-delay:1.5s; display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700;}
+.float-live .pulse{width:8px; height:8px; border-radius:50%; background:var(--live); animation:pulseDot 1.6s infinite; box-shadow:0 0 0 4px var(--live-soft);}
+.floaty{animation-name:floaty, floatIn; animation-duration:5s,.8s; animation-iteration-count:infinite,1; animation-timing-function:ease-in-out,cubic-bezier(.2,.9,.3,1);}
+@keyframes floaty{0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)}}
+
+.marquee-strip{margin-top:70px; border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:22px 0; overflow:hidden;}
+.marquee-track{display:flex; gap:60px; white-space:nowrap; animation:marquee 26s linear infinite; width:max-content;}
+@keyframes marquee{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+[dir="rtl"] .marquee-track{animation-name:marqueeRtl;}
+@keyframes marqueeRtl{from{transform:translateX(0)} to{transform:translateX(50%)}}
+.marquee-track span{font-family:var(--ff-disp); font-size:15px; font-weight:600; color:var(--text-mute); display:flex; align-items:center; gap:10px;}
+[dir="rtl"] .marquee-track span{font-family:'Cairo',sans-serif; font-weight:700;}
+.marquee-track span::before{content:'●'; font-size:6px; color:var(--accent);}
+
+.section{padding:100px 0;}
+.section-tight{padding:70px 0;}
+.section-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:48px; gap:24px; flex-wrap:wrap;}
+.section-head h2{font-size:clamp(30px,3.6vw,46px);}
+.section-head p{color:var(--text-soft); font-size:16px; margin-top:10px; max-width:520px;}
+.section-eyebrow{font-size:12.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:12px; display:block;}
+
+.bento-cats{display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:280px 280px; gap:18px;}
+.cat-card{
+  position:relative; border-radius:var(--radius-l); overflow:hidden; grid-column:span 1; grid-row:span 1;
+  box-shadow:var(--shadow-sm); transition:box-shadow .4s ease;
+}
+.cat-card:nth-child(1){grid-column:span 2; grid-row:span 2;}
+.cat-card:nth-child(4){grid-column:span 2;}
+.cat-card img{width:100%; height:100%; object-fit:cover; transition:transform .7s cubic-bezier(.2,.9,.3,1);}
+.cat-card::before{content:''; position:absolute; inset:0; background:linear-gradient(180deg,rgba(8,9,12,0) 30%,rgba(8,9,12,.82) 100%); z-index:1; transition:.4s;}
+.cat-card:hover img{transform:scale(1.08);}
+.cat-card:hover{box-shadow:var(--shadow-lg);}
+.cat-card:hover::before{background:linear-gradient(180deg,rgba(58,77,240,.15) 0%,rgba(8,9,12,.9) 100%);}
+.cat-glow{position:absolute; inset:0; z-index:1; opacity:0; transition:.4s; background:radial-gradient(circle at 50% 100%,rgba(58,77,240,.35),transparent 60%); mix-blend-mode:screen;}
+.cat-card:hover .cat-glow{opacity:1;}
+.cat-content{position:absolute; inset-inline-start:26px; bottom:24px; inset-inline-end:26px; z-index:2; color:#fff; display:flex; justify-content:space-between; align-items:flex-end;}
+.cat-content h3{font-size:24px; color:#fff; margin-bottom:6px; transition:transform .4s ease;}
+.cat-card:hover .cat-content h3{transform:translateY(-4px);}
+.cat-content span{font-size:13px; opacity:.85; font-weight:600;}
+.cat-arrow{
+  width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,.16); backdrop-filter:blur(6px);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0; transform:translateX(-8px) rotate(-40deg); opacity:0; transition:.4s;
+}
+[dir="rtl"] .cat-arrow{transform:translateX(8px) rotate(40deg);}
+.cat-card:hover .cat-arrow{transform:translateX(0) rotate(0); opacity:1;}
+.cat-arrow svg{width:18px; height:18px; color:#fff;}
+[dir="rtl"] .cat-arrow svg{transform:scaleX(-1);}
+
+.courts-toolbar{display:flex; gap:12px; align-items:center; margin-bottom:30px; flex-wrap:wrap;}
+.filter-trigger{
+  display:flex; align-items:center; gap:8px; padding:12px 20px; border-radius:100px; border:1.5px solid var(--border-strong);
+  font-weight:700; font-size:14px; transition:.2s;
+}
+.filter-trigger:hover{border-color:var(--text);}
+.filter-trigger svg{width:16px; height:16px;}
+.sport-tabs{display:flex; gap:8px; flex-wrap:wrap;}
+
+.filters-panel{
+  max-height:0; overflow:hidden; transition:max-height .5s cubic-bezier(.2,.9,.3,1), margin .5s ease, opacity .4s ease; opacity:0;
+  background:var(--surface-2); border-radius:var(--radius-m); margin-bottom:0;
+}
+.filters-panel.open{max-height:600px; margin-bottom:30px; opacity:1; border:1px solid var(--border);}
+.filters-panel-inner{padding:26px; display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
+.filter-block label{display:block; font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--text-mute); margin-bottom:10px;}
+.filter-block select,.filter-block input[type=date]{
+  width:100%; padding:12px 14px; border-radius:12px; border:1.5px solid var(--border-strong); background:var(--surface);
+  font-size:14px; font-weight:600; color:var(--text);
+}
+.range-row{display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-top:8px;}
+input[type=range]{width:100%; accent-color:var(--accent);}
+.star-filter{display:flex; gap:6px;}
+.star-filter button{width:34px; height:34px; border-radius:50%; border:1.5px solid var(--border-strong); font-weight:700; font-size:13px; transition:.2s;}
+.star-filter button.active{background:var(--text); color:var(--bg); border-color:var(--text);}
+.switch-row{display:flex; align-items:center; justify-content:space-between; background:var(--surface); border:1.5px solid var(--border-strong); border-radius:12px; padding:11px 14px;}
+.switch{width:42px; height:24px; border-radius:100px; background:var(--border-strong); position:relative; transition:.25s; flex-shrink:0;}
+.switch::after{content:''; position:absolute; top:3px; inset-inline-start:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:.25s; box-shadow:0 1px 4px rgba(0,0,0,.3);}
+.switch.on{background:var(--accent);}
+.switch.on::after{inset-inline-start:21px;}
+.filters-actions{grid-column:1/-1; display:flex; gap:12px; justify-content:flex-end;}
+
+.bento-courts{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+.court-card{
+  position:relative; border-radius:var(--radius-l); overflow:hidden; background:var(--surface); box-shadow:var(--shadow-sm);
+  transition:transform .45s cubic-bezier(.2,.9,.3,1), box-shadow .45s ease; cursor:pointer; display:flex; flex-direction:column;
+}
+.court-card:hover{transform:translateY(-8px); box-shadow:var(--shadow-lg);}
+.court-card.big{grid-column:span 2;}
+.court-media{position:relative; aspect-ratio:16/11; overflow:hidden; flex-shrink:0;}
+.court-card.big .court-media{aspect-ratio:16/8;}
+.court-media img{width:100%; height:100%; object-fit:cover; transition:transform .8s cubic-bezier(.2,.9,.3,1);}
+.court-card:hover .court-media img{transform:scale(1.1);}
+.court-media::after{content:''; position:absolute; inset:0; background:linear-gradient(180deg,rgba(8,9,12,0) 55%,rgba(8,9,12,.62) 100%); opacity:0; transition:.4s;}
+.court-card:hover .court-media::after{opacity:1;}
+.court-tag{
+  position:absolute; top:14px; inset-inline-start:14px; background:rgba(255,255,255,.92); color:var(--text);
+  padding:6px 13px; border-radius:100px; font-size:11.5px; font-weight:700; z-index:2; backdrop-filter:blur(4px);
+}
+.court-avail{
+  position:absolute; top:14px; inset-inline-start:14px; background:var(--live-soft); color:var(--live);
+  padding:6px 12px; border-radius:100px; font-size:11px; font-weight:700; z-index:2; display:flex; align-items:center; gap:6px;
+  backdrop-filter:blur(6px);
+}
+.court-tag ~ .court-avail{top:50px;}
+.court-avail .pulse{width:6px; height:6px; border-radius:50%; background:var(--live); animation:pulseDot 1.6s infinite;}
+.heart-btn{
+  position:absolute; top:14px; inset-inline-end:14px; width:38px; height:38px; border-radius:50%;
+  background:rgba(255,255,255,.92); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; z-index:3;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+}
+.heart-btn:hover{transform:scale(1.12);}
+.heart-btn svg{width:17px; height:17px; color:#12151A; transition:.25s;}
+.heart-btn.active svg{color:var(--danger); fill:var(--danger); transform:scale(1.15);}
+.heart-btn.burst::before,.heart-btn.burst::after{
+  content:''; position:absolute; inset:0; border-radius:50%; border:2px solid var(--danger); animation:burst .6s ease-out forwards;
+}
+.heart-btn.burst::after{animation-delay:.08s;}
+@keyframes burst{to{transform:scale(2.2); opacity:0;}}
+.court-body{padding:20px; display:flex; flex-direction:column; gap:10px; flex:1;}
+.court-top-row{display:flex; justify-content:space-between; align-items:flex-start; gap:10px;}
+.court-name{font-size:17px; font-family:var(--ff-body); font-weight:700;}
+[dir="rtl"] .court-name{font-family:'Cairo',sans-serif;}
+.court-rating{display:flex; align-items:center; gap:4px; font-size:13px; font-weight:700; flex-shrink:0;}
+.court-rating svg{width:14px; height:14px; color:var(--gold); fill:var(--gold);}
+.court-loc{display:flex; align-items:center; gap:6px; font-size:13px; color:var(--text-mute);}
+.court-loc svg{width:14px; height:14px; flex-shrink:0;}
+.court-bottom-row{display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:8px;}
+.court-price{font-family:var(--ff-disp); font-size:19px; font-weight:700; transition:transform .3s ease;}
+[dir="rtl"] .court-price{font-family:'Cairo',sans-serif;}
+.court-card:hover .court-price{transform:translateX(-3px);}
+[dir="rtl"] .court-card:hover .court-price{transform:translateX(3px);}
+.court-price span{font-size:12px; font-weight:600; color:var(--text-mute);}
+.court-book-btn{
+  padding:10px 18px; border-radius:100px; background:var(--bg-soft); color:var(--text); font-size:13px; font-weight:700;
+  transition:.3s;
+}
+.court-card:hover .court-book-btn{background:var(--text); color:var(--bg);}
+html.dark .court-card:hover .court-book-btn{background:var(--accent); color:#fff;}
+
+.split-band{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;}
+.split-band img{border-radius:var(--radius-l); box-shadow:var(--shadow-md); width:100%; aspect-ratio:5/4; object-fit:cover;}
+.stat-strip{display:flex; gap:44px; margin-top:32px;}
+.stat-strip b{display:block; font-family:var(--ff-disp); font-size:32px; font-weight:700; color:var(--accent);}
+.stat-strip span{font-size:13px; color:var(--text-mute); font-weight:600;}
+
+.empty-state{
+  display:flex; flex-direction:column; align-items:center; text-align:center; padding:100px 24px; gap:18px;
+}
+.empty-icon{
+  width:110px; height:110px; border-radius:50%; background:var(--surface-2); display:flex; align-items:center; justify-content:center;
+  color:var(--text-mute); box-shadow:var(--shadow-sm);
+}
+.empty-icon svg{width:44px; height:44px;}
+.empty-state h3{font-size:24px;}
+.empty-state p{color:var(--text-mute); max-width:400px; font-size:15px; line-height:1.6;}
+
+footer{background:var(--surface); border-top:1px solid var(--border); padding:80px 0 30px; margin-top:60px;}
+.footer-grid{display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr; gap:40px; margin-bottom:60px;}
+.footer-brand p{color:var(--text-mute); font-size:14px; margin-top:16px; line-height:1.7; max-width:280px;}
+.footer-col h4{font-size:13px; text-transform:uppercase; letter-spacing:.06em; margin-bottom:18px; color:var(--text-mute);}
+.footer-col a{display:block; font-size:14.5px; font-weight:600; margin-bottom:13px; color:var(--text-soft); transition:.2s;}
+.footer-col a:hover{color:var(--accent);}
+.social-row{display:flex; gap:10px; margin-top:18px;}
+.social-row a{width:38px; height:38px; border-radius:50%; background:var(--bg-soft); display:flex; align-items:center; justify-content:center;}
+.social-row a svg{width:16px; height:16px;}
+.footer-bottom{display:flex; justify-content:space-between; align-items:center; padding-top:30px; border-top:1px solid var(--border); flex-wrap:wrap; gap:14px; font-size:13px; color:var(--text-mute);}
+.footer-bottom .legal-links{display:flex; gap:20px;}
+
+.toast-stack{position:fixed; bottom:26px; inset-inline-end:26px; z-index:9999; display:flex; flex-direction:column; gap:10px; align-items:flex-end;}
+.toast{
+  display:flex; align-items:center; gap:12px; background:var(--surface); border:1px solid var(--border); box-shadow:var(--shadow-lg);
+  border-radius:16px; padding:14px 18px; min-width:280px; max-width:360px;
+  animation:toastIn .45s cubic-bezier(.2,.9,.3,1);
+}
+@keyframes toastIn{from{opacity:0; transform:translateY(14px) scale(.95)} to{opacity:1; transform:translateY(0) scale(1)}}
+.toast.leaving{animation:toastOut .35s ease forwards;}
+@keyframes toastOut{to{opacity:0; transform:translateX(40px) scale(.9)}}
+[dir="rtl"] .toast.leaving{animation-name:toastOutRtl;}
+@keyframes toastOutRtl{to{opacity:0; transform:translateX(-40px) scale(.9)}}
+.toast-icon{width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.toast-icon svg{width:16px; height:16px;}
+.toast.success .toast-icon{background:var(--live-soft); color:var(--live);}
+.toast.info .toast-icon{background:var(--accent-soft); color:var(--accent);}
+.toast.error .toast-icon{background:rgba(228,72,60,.14); color:var(--danger);}
+.toast p{font-size:13.5px; font-weight:600; line-height:1.4;}
+
+.breadcrumb-bar{display:flex; align-items:center; gap:8px; padding:22px 0; font-size:13.5px; color:var(--text-mute); font-weight:600;}
+.breadcrumb-bar button{color:var(--accent); font-weight:700;}
+.breadcrumb-bar svg{width:12px; height:12px; opacity:.5;}
+[dir="rtl"] .breadcrumb-bar svg{transform:scaleX(-1);}
+
+.page-hero-title{font-size:clamp(32px,4.4vw,54px); margin-bottom:10px;}
+.page-hero-sub{color:var(--text-soft); font-size:16px; max-width:560px;}
+.page-top{padding:30px 0 40px;}
+
+.details-grid{display:grid; grid-template-columns:1.6fr 1fr; gap:48px; align-items:flex-start;}
+.gallery-main{border-radius:var(--radius-l); overflow:hidden; aspect-ratio:16/10; box-shadow:var(--shadow-md); margin-bottom:12px; position:relative;}
+.gallery-main img{width:100%; height:100%; object-fit:cover; transition:opacity .35s ease;}
+.gallery-thumbs{display:grid; grid-template-columns:repeat(4,1fr); gap:10px;}
+.gallery-thumbs img{border-radius:12px; aspect-ratio:1/1; object-fit:cover; cursor:pointer; opacity:.6; transition:.25s; border:2px solid transparent;}
+.gallery-thumbs img:hover{opacity:1;}
+.gallery-thumbs img.active{opacity:1; border-color:var(--accent);}
+.details-head{display:flex; justify-content:space-between; align-items:flex-start; margin:34px 0 18px; gap:20px;}
+.details-head h1{font-size:clamp(28px,3.4vw,40px);}
+.details-meta-row{display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-bottom:26px; color:var(--text-soft); font-size:14.5px; font-weight:600;}
+.details-meta-row .item{display:flex; align-items:center; gap:7px;}
+.details-meta-row svg{width:16px; height:16px; color:var(--accent);}
+.details-tabs{display:flex; gap:4px; border-bottom:1px solid var(--border); margin-bottom:26px;}
+.details-tabs button{padding:14px 4px; margin-inline-end:28px; font-weight:700; font-size:14.5px; color:var(--text-mute); border-bottom:2px solid transparent; transition:.2s;}
+.details-tabs button.active{color:var(--text); border-color:var(--accent);}
+.detail-panel{display:none; line-height:1.85; color:var(--text-soft); font-size:15px;}
+.detail-panel.active{display:block; animation:fadeUp .5s ease;}
+.amenity-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
+.amenity-item{display:flex; align-items:center; gap:12px; padding:14px; background:var(--surface-2); border-radius:14px; font-weight:600; font-size:14px; color:var(--text);}
+.amenity-item svg{width:18px; height:18px; color:var(--accent); flex-shrink:0;}
+.hours-list{display:flex; flex-direction:column; gap:10px;}
+.hours-row{display:flex; justify-content:space-between; padding:12px 16px; background:var(--surface-2); border-radius:12px; font-size:14px; font-weight:600;}
+.map-placeholder{
+  border-radius:var(--radius-m); overflow:hidden; aspect-ratio:16/8; position:relative; margin-top:10px;
+  background:linear-gradient(135deg,var(--accent-soft),var(--surface-2));
+}
+.map-placeholder svg.pin{position:absolute; top:50%; left:50%; transform:translate(-50%,-120%); width:38px; height:38px; color:var(--accent);}
+.map-grid-lines{position:absolute; inset:0; background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px); background-size:34px 34px; opacity:.6;}
+.review-card{padding:20px; background:var(--surface-2); border-radius:16px; margin-bottom:14px;}
+.review-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;}
+.review-user{display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px;}
+.review-avatar{width:36px; height:36px; border-radius:50%; background:var(--accent-soft); color:var(--accent); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px;}
+.review-stars{color:var(--gold); font-size:13px;}
+.review-card p{font-size:14px; color:var(--text-soft); line-height:1.7;}
+.related-row{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:20px;}
+
+.booking-box{
+  position:sticky; top:calc(var(--header-h) + 30px); background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--radius-l); padding:26px; box-shadow:var(--shadow-md);
+}
+.booking-price-row{display:flex; align-items:baseline; gap:6px; margin-bottom:22px;}
+.booking-price-row b{font-family:var(--ff-disp); font-size:30px; font-weight:700;}
+[dir="rtl"] .booking-price-row b{font-family:'Cairo',sans-serif;}
+.booking-price-row span{color:var(--text-mute); font-size:14px; font-weight:600;}
+.field-label{font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--text-mute); margin-bottom:10px; display:block; margin-top:20px;}
+.field-label:first-child{margin-top:0;}
+.date-chip-row{display:flex; gap:8px; overflow-x:auto; padding-bottom:4px;}
+.date-chip{
+  flex-shrink:0; width:56px; padding:10px 4px; border-radius:14px; border:1.5px solid var(--border-strong); text-align:center;
+  transition:.2s; cursor:pointer;
+}
+.date-chip b{display:block; font-family:var(--ff-disp); font-size:17px; font-weight:700;}
+.date-chip span{font-size:10.5px; color:var(--text-mute); font-weight:700; text-transform:uppercase;}
+.date-chip.active{background:var(--text); border-color:var(--text); color:var(--bg);}
+html.dark .date-chip.active{background:var(--accent); border-color:var(--accent);}
+.date-chip.active span{color:inherit; opacity:.7;}
+.time-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;}
+.time-slot{padding:10px 4px; border-radius:12px; border:1.5px solid var(--border-strong); font-size:13px; font-weight:700; text-align:center; transition:.2s; cursor:pointer;}
+.time-slot:hover{border-color:var(--text);}
+.time-slot.active{background:var(--text); color:var(--bg); border-color:var(--text);}
+html.dark .time-slot.active{background:var(--accent); border-color:var(--accent);}
+.time-slot.disabled{opacity:.35; text-decoration:line-through; pointer-events:none;}
+.duration-row,.players-row{display:flex; gap:8px;}
+.duration-row button,.players-row-stepper{flex:1;}
+.opt-pill{flex:1; padding:11px 4px; border-radius:12px; border:1.5px solid var(--border-strong); font-size:13.5px; font-weight:700; text-align:center; transition:.2s;}
+.opt-pill.active{background:var(--text); color:var(--bg); border-color:var(--text);}
+html.dark .opt-pill.active{background:var(--accent); border-color:var(--accent);}
+.stepper{display:flex; align-items:center; justify-content:space-between; border:1.5px solid var(--border-strong); border-radius:14px; padding:6px;}
+.stepper button{width:36px; height:36px; border-radius:10px; background:var(--bg-soft); font-size:18px; font-weight:700; display:flex; align-items:center; justify-content:center;}
+.stepper b{font-size:16px;}
+.booking-summary-box{margin-top:24px; padding-top:20px; border-top:1px dashed var(--border-strong);}
+.sum-row{display:flex; justify-content:space-between; font-size:14px; margin-bottom:10px; color:var(--text-soft);}
+.sum-row.total{font-weight:800; font-size:17px; color:var(--text); margin-top:12px; padding-top:12px; border-top:1px solid var(--border);}
+
+.payment-grid{display:grid; grid-template-columns:1fr 1.15fr; gap:48px; align-items:flex-start;}
+.pay-summary-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-l); padding:26px; position:sticky; top:calc(var(--header-h) + 30px);}
+.pay-summary-card img{border-radius:16px; width:100%; aspect-ratio:16/9; object-fit:cover; margin-bottom:16px;}
+.method-tabs{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:26px;}
+.method-tab{
+  padding:16px 8px; border-radius:14px; border:1.5px solid var(--border-strong); display:flex; flex-direction:column;
+  align-items:center; gap:8px; font-size:12px; font-weight:700; transition:.2s;
+}
+.method-tab.active{border-color:var(--accent); background:var(--accent-soft); color:var(--accent);}
+.method-tab svg{width:26px; height:26px;}
+.form-group{margin-bottom:18px;}
+.form-group label{display:block; font-size:13px; font-weight:700; margin-bottom:8px;}
+.form-group input{
+  width:100%; padding:14px 16px; border-radius:14px; border:1.5px solid var(--border-strong); background:var(--surface);
+  font-size:15px; letter-spacing:.02em; transition:.2s;
+}
+.form-group input:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 4px var(--accent-soft);}
+.form-row-2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+.card-visual{
+  border-radius:20px; padding:24px; color:#fff; background:linear-gradient(135deg,#1d2140,#3A4DF0 60%,#7C4DFF); margin-bottom:24px;
+  box-shadow:var(--shadow-md); position:relative; overflow:hidden; aspect-ratio:1.6/1; display:flex; flex-direction:column; justify-content:space-between;
+}
+.card-visual::before{content:''; position:absolute; width:220px; height:220px; border-radius:50%; background:rgba(255,255,255,.08); top:-80px; inset-inline-end:-60px;}
+.card-visual .chip-icon{width:42px; height:32px; border-radius:6px; background:linear-gradient(135deg,#e8c766,#c99b32);}
+.card-visual .num{font-size:20px; letter-spacing:.12em; font-family:'Space Grotesk',monospace; font-weight:600;}
+.card-visual .bottom-row{display:flex; justify-content:space-between; align-items:flex-end; font-size:12px; letter-spacing:.05em;}
+.card-visual .bottom-row b{font-size:14px; text-transform:uppercase; display:block; margin-top:2px;}
+
+.loading-overlay{
+  position:fixed; inset:0; z-index:9990; background:rgba(8,9,12,.7); backdrop-filter:blur(8px);
+  display:flex; align-items:center; justify-content:center; flex-direction:column; gap:22px; opacity:0; visibility:hidden; transition:.3s;
+}
+.loading-overlay.show{opacity:1; visibility:visible;}
+.spinner{width:64px; height:64px; border-radius:50%; border:4px solid rgba(255,255,255,.18); border-top-color:#fff; animation:spin 1s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.loading-overlay p{color:#fff; font-weight:700; font-size:15px;}
+
+.success-screen{display:flex; flex-direction:column; align-items:center; text-align:center; padding:90px 24px; max-width:520px; margin:0 auto;}
+.success-badge{
+  width:120px; height:120px; border-radius:50%; background:var(--live-soft); display:flex; align-items:center; justify-content:center;
+  margin-bottom:30px; position:relative;
+}
+.success-badge svg{width:56px; height:56px; color:var(--live); stroke-dasharray:100; stroke-dashoffset:100; animation:drawCheck 1s .2s cubic-bezier(.2,.9,.3,1) forwards;}
+@keyframes drawCheck{to{stroke-dashoffset:0;}}
+.success-badge::before{content:''; position:absolute; inset:-10px; border-radius:50%; border:2px solid var(--live); opacity:0; animation:ringPop 1s .1s ease-out forwards;}
+@keyframes ringPop{0%{transform:scale(.6); opacity:1;} 100%{transform:scale(1.5); opacity:0;}}
+.success-screen h2{font-size:32px; margin-bottom:12px;}
+.success-screen p{color:var(--text-soft); font-size:15px; margin-bottom:28px; line-height:1.7;}
+.booking-id-box{background:var(--surface-2); border-radius:16px; padding:18px 30px; margin-bottom:34px;}
+.booking-id-box span{font-size:12px; color:var(--text-mute); font-weight:700; text-transform:uppercase; letter-spacing:.06em;}
+.booking-id-box b{display:block; font-family:var(--ff-disp); font-size:24px; letter-spacing:.05em; margin-top:4px;}
+
+.profile-hero{display:flex; align-items:center; gap:26px; padding:40px; background:linear-gradient(135deg,var(--accent-soft),var(--surface-2)); border-radius:var(--radius-l); margin-bottom:36px; flex-wrap:wrap;}
+.profile-avatar{width:96px; height:96px; border-radius:50%; overflow:hidden; border:4px solid var(--surface); box-shadow:var(--shadow-md); flex-shrink:0;}
+.profile-avatar img{width:100%; height:100%; object-fit:cover;}
+.profile-hero h2{font-size:26px; margin-bottom:4px;}
+.profile-hero p{color:var(--text-mute); font-size:14px;}
+.profile-stats-row{display:flex; gap:36px; margin-inline-start:auto;}
+.profile-stats-row .stat b{display:block; font-family:var(--ff-disp); font-size:24px; font-weight:700;}
+.profile-stats-row .stat span{font-size:12px; color:var(--text-mute); font-weight:600;}
+.profile-layout{display:grid; grid-template-columns:240px 1fr; gap:36px;}
+.profile-tabs{display:flex; flex-direction:column; gap:4px;}
+.profile-tabs button{
+  display:flex; align-items:center; gap:12px; padding:13px 16px; border-radius:14px; font-weight:700; font-size:14.5px;
+  color:var(--text-soft); transition:.2s; text-align:start;
+}
+.profile-tabs button svg{width:18px; height:18px;}
+.profile-tabs button:hover{background:var(--bg-soft);}
+.profile-tabs button.active{background:var(--text); color:var(--bg);}
+html.dark .profile-tabs button.active{background:var(--accent); color:#fff;}
+.profile-tabs button.danger{color:var(--danger); margin-top:10px;}
+.profile-panel{display:none;}
+.profile-panel.active{display:block; animation:fadeUp .4s ease;}
+.settings-row{display:flex; justify-content:space-between; align-items:center; padding:18px 22px; background:var(--surface-2); border-radius:16px; margin-bottom:12px;}
+.settings-row div h5{font-size:14.5px; font-weight:700; margin-bottom:3px;}
+.settings-row div p{font-size:12.5px; color:var(--text-mute);}
+.pay-method-row{display:flex; align-items:center; gap:14px; padding:16px 20px; background:var(--surface-2); border-radius:16px; margin-bottom:12px;}
+.pay-method-row svg{width:30px; height:30px;}
+.pay-method-row div{flex:1;}
+.pay-method-row h5{font-size:14px; font-weight:700;}
+.pay-method-row span{font-size:12px; color:var(--text-mute);}
+
+.booking-tabs{display:flex; gap:8px; margin-bottom:30px;}
+.booking-tabs button{padding:11px 22px; border-radius:100px; font-weight:700; font-size:14px; border:1.5px solid var(--border-strong);}
+.booking-tabs button.active{background:var(--text); color:var(--bg); border-color:var(--text);}
+html.dark .booking-tabs button.active{background:var(--accent); border-color:var(--accent);}
+.booking-list{display:flex; flex-direction:column; gap:14px;}
+.booking-row-card{display:flex; gap:18px; align-items:center; padding:16px; background:var(--surface); border:1px solid var(--border); border-radius:20px; box-shadow:var(--shadow-sm); flex-wrap:wrap;}
+.booking-row-card img{width:96px; height:96px; border-radius:14px; object-fit:cover; flex-shrink:0;}
+.booking-row-info{flex:1; min-width:180px;}
+.booking-row-info h4{font-size:16px; margin-bottom:6px;}
+.booking-row-meta{display:flex; gap:14px; flex-wrap:wrap; font-size:13px; color:var(--text-mute); font-weight:600;}
+.booking-row-meta span{display:flex; align-items:center; gap:5px;}
+.booking-row-meta svg{width:14px; height:14px;}
+.status-pill{padding:6px 14px; border-radius:100px; font-size:12px; font-weight:700;}
+.status-pill.confirmed{background:var(--live-soft); color:var(--live);}
+.status-pill.completed{background:var(--bg-soft); color:var(--text-mute);}
+.status-pill.cancelled{background:rgba(228,72,60,.12); color:var(--danger);}
+
+@media(max-width:1080px){
+  .hero-grid{grid-template-columns:1fr; gap:56px;}
+  .hero-visual{order:-1; max-width:460px; margin:0 auto;}
+  .bento-cats{grid-template-columns:repeat(2,1fr); grid-template-rows:repeat(3,240px);}
+  .cat-card:nth-child(1){grid-column:span 2; grid-row:span 1;}
+  .cat-card:nth-child(4){grid-column:span 1;}
+  .bento-courts{grid-template-columns:repeat(2,1fr);}
+  .court-card.big{grid-column:span 2;}
+  .details-grid{grid-template-columns:1fr;}
+  .booking-box{position:static;}
+  .payment-grid{grid-template-columns:1fr;}
+  .pay-summary-card{position:static;}
+  .profile-layout{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr; gap:36px;}
+  .split-band{grid-template-columns:1fr; gap:30px;}
+}
+@media(max-width:760px){
+  .container{padding:0 18px;}
+  .header-shell{padding:0 12px;}
+  .main-nav,.lang-switch{display:none;}
+  .burger-btn{display:flex;}
+  .brand span{display:none;}
+  .hero{padding:36px 0 60px;}
+  .hero-cta-row{flex-direction:column; align-items:stretch;}
+  .float-stats{gap:14px; padding:12px 14px;}
+  .float-rating{padding:12px 14px;}
+  .section{padding:60px 0;}
+  .bento-cats{grid-template-columns:1fr; grid-template-rows:repeat(5,220px);}
+  .cat-card:nth-child(1),.cat-card:nth-child(4){grid-column:span 1;}
+  .bento-courts{grid-template-columns:1fr;}
+  .court-card.big{grid-column:span 1;}
+  .filters-panel-inner{grid-template-columns:1fr 1fr;}
+  .search-filters-row{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column; align-items:flex-start;}
+  .details-tabs{overflow-x:auto; white-space:nowrap;}
+  .amenity-grid{grid-template-columns:1fr;}
+  .related-row{grid-template-columns:1fr;}
+  .profile-hero{padding:26px;}
+  .profile-stats-row{margin-inline-start:0; width:100%; justify-content:space-between;}
+  .method-tabs{grid-template-columns:repeat(2,1fr);}
+  .form-row-2{grid-template-columns:1fr;}
+  .notif-panel{inset-inline-end:12px; width:calc(100vw - 24px);}
+  .booking-row-card{flex-direction:column; align-items:stretch; text-align:center;}
+  .booking-row-card img{width:100%; height:150px;}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important;}
+}
+</style>
+</head>
+<body class="lang-ar">
+<div id="themeReveal"></div>
+
+<div class="promo-bar">
+  <span><span class="dot"></span><span data-i18n="promo_text">احجز ملعبك الآن واستمتع بتجربة رياضية مختلفة</span></span>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-shell">
+    <div class="header-capsule">
+      <a href="#" class="brand" data-nav="home">
+        <span class="brand-mark">K</span>
+        <span data-i18n="brand_name">Kourt</span>
+      </a>
+      <nav class="main-nav" id="mainNav">
+        <a href="#" data-nav="home" data-i18n="nav_home">الرئيسية</a>
+        <a href="#" data-nav="courts" data-sport="all" data-i18n="nav_courts">الملاعب</a>
+        <a href="#" data-nav="courts" data-sport="padel" data-i18n="nav_padel">البادل</a>
+        <a href="#" data-nav="courts" data-sport="tennis" data-i18n="nav_tennis">التنس</a>
+        <a href="#" data-nav="courts" data-sport="all" data-i18n="nav_tournaments">البطولات</a>
+        <a href="#" data-nav="courts" data-sport="all" data-i18n="nav_offers">عروض</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="searchBtn" aria-label="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button class="icon-btn" id="favBtn" data-nav="favorites" aria-label="favorites">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+        </button>
+        <button class="icon-btn" id="notifBtn" aria-label="notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+          <span class="badge-dot" id="notifDot"></span>
+        </button>
+        <div class="lang-switch">
+          <button data-lang="ar" class="active">AR</button>
+          <button data-lang="en">EN</button>
+        </div>
+        <button class="theme-toggle" id="themeToggle" aria-label="theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2 12h2.4M19.6 12H22M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="profile-btn" data-nav="profile" aria-label="profile">
+          <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=100&auto=format&fit=crop&q=70" alt="profile">
+        </button>
+        <button class="burger-btn" id="burgerBtn" aria-label="menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="mobile-drawer-backdrop" id="mobileDrawerBg"></div>
+  <div class="mobile-drawer-panel">
+    <button class="mobile-drawer-close" id="mobileDrawerClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg></button>
+    <a href="#" data-nav="home" data-i18n="nav_home">الرئيسية</a>
+    <a href="#" data-nav="courts" data-sport="all" data-i18n="nav_courts">الملاعب</a>
+    <a href="#" data-nav="courts" data-sport="padel" data-i18n="nav_padel">البادل</a>
+    <a href="#" data-nav="courts" data-sport="tennis" data-i18n="nav_tennis">التنس</a>
+    <a href="#" data-nav="favorites" data-i18n="nav_favorites">المفضلة</a>
+    <a href="#" data-nav="bookings" data-i18n="nav_bookings">حجوزاتي</a>
+    <a href="#" data-nav="profile" data-i18n="profile">الملف الشخصي</a>
+    <div class="lang-switch" style="margin-top:20px; align-self:flex-start;">
+      <button data-lang="ar" class="active">AR</button>
+      <button data-lang="en">EN</button>
+    </div>
+  </div>
+</div>
+
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-overlay-bg" id="searchOverlayBg"></div>
+  <div class="search-panel">
+    <div class="search-panel-head">
+      <h3 data-i18n="search_title">ابحث عن ملعبك المثالي</h3>
+      <button class="search-close" id="searchCloseBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg></button>
+    </div>
+    <div class="search-main-input">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchInput" data-i18n-ph="search_placeholder" placeholder="ابحث عن ملعب، مدينة، أو نوع رياضة...">
+    </div>
+    <div class="search-filters-row">
+      <div class="search-mini-field">
+        <label data-i18n="search_city">المدينة</label>
+        <select id="searchCity">
+          <option value="">—</option>
+        </select>
+      </div>
+      <div class="search-mini-field">
+        <label data-i18n="search_sport">نوع الرياضة</label>
+        <select id="searchSport">
+          <option value="">—</option>
+        </select>
+      </div>
+      <div class="search-mini-field">
+        <label data-i18n="search_date">التاريخ</label>
+        <input type="date" id="searchDate">
+      </div>
+    </div>
+    <div class="search-quick-tags" id="searchQuickTags"></div>
+    <div class="search-results-list" id="searchResultsList"></div>
+  </div>
+</div>
+
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-head">
+    <h4 data-i18n="notifications_title">الإشعارات</h4>
+    <button class="icon-btn" id="notifCloseBtn" style="width:32px;height:32px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg></button>
+  </div>
+  <div class="notif-list" id="notifList"></div>
+</div>
+
+<main>
+
+<section class="page active" id="page-home">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow"><span class="dot"></span><span data-i18n="hero_eyebrow">أكثر من 120 ملعب فاخر بانتظارك</span></span>
+          <h1 id="heroTitle"></h1>
+          <p class="lead" data-i18n="hero_subtitle">منصة واحدة لاكتشاف وحجز أفضل ملاعب البادل والتنس وكرة القدم وكرة السلة في مدينتك خلال ثوانٍ معدودة.</p>
+          <div class="hero-cta-row">
+            <button class="btn btn-primary" data-nav="courts" data-sport="all">
+              <span data-i18n="hero_cta_book">احجز ملعبك الآن</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+            <button class="btn btn-ghost" data-nav="courts" data-sport="all">
+              <span data-i18n="hero_cta_explore">استكشف الملاعب</span>
+            </button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-img-frame">
+            <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1000&auto=format&fit=crop&q=80" alt="hero court">
+          </div>
+          <div class="float-card float-rating floaty">
+            <div class="stars">★★★★★</div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="big">4.9</span>
+              <small data-i18n="hero_rating_label">أفضل الملاعب<br>تقييمًا</small>
+            </div>
+          </div>
+          <div class="float-card float-stats floaty">
+            <div class="stat"><b id="statCourts">120+</b><span data-i18n="hero_stat1_label">ملعب</span></div>
+            <div class="stat"><b id="statBookings">8,500+</b><span data-i18n="hero_stat2_label">حجز مكتمل</span></div>
+          </div>
+          <div class="float-card float-live floaty">
+            <span class="pulse"></span>
+            <span data-i18n="hero_live_label">42 حجز نشط الآن</span>
+          </div>
+        </div>
+      </div>
+      <div class="marquee-strip">
+        <div class="marquee-track" id="marqueeTrack"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="categoriesSection">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="section-eyebrow" data-i18n="categories_eyebrow">اختر رياضتك</span>
+          <h2 data-i18n="categories_title">استكشف حسب نوع الرياضة</h2>
+        </div>
+        <p data-i18n="categories_subtitle">من ملاعب البادل الفاخرة إلى الملاعب متعددة الاستخدامات، كل ما تحتاجه في مكان واحد.</p>
+      </div>
+      <div class="bento-cats" id="categoriesGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="section-eyebrow" data-i18n="courts_eyebrow">الأكثر طلبًا</span>
+          <h2 data-i18n="courts_title">اكتشف أفضل الملاعب</h2>
+        </div>
+        <button class="btn btn-ghost" data-nav="courts" data-sport="all" data-i18n="courts_see_all">عرض كل الملاعب</button>
+      </div>
+      <div class="bento-courts" id="homeCourtsGrid"></div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="split-band">
+        <div data-reveal="left">
+          <img src="https://images.unsplash.com/photo-1499510318569-1a3d67dc3976?w=900&auto=format&fit=crop&q=80" alt="community">
+        </div>
+        <div data-reveal="right">
+          <span class="section-eyebrow" data-i18n="community_eyebrow">تجربة متكاملة</span>
+          <h2 style="margin-bottom:18px; font-size:clamp(26px,3vw,38px);" data-i18n="community_title">احجز، العب، واستمتع دون أي تعقيد</h2>
+          <p style="color:var(--text-soft); font-size:16px; line-height:1.8; max-width:460px;" data-i18n="community_desc">نوفر لك تجربة حجز سلسة من البداية للنهاية — بحث ذكي، دفع آمن، وإشعارات فورية تبقيك على اطلاع بكل تفاصيل حجوزاتك.</p>
+          <div class="stat-strip">
+            <div class="stat"><b>4.9</b><span data-i18n="stat_rating">متوسط التقييم</span></div>
+            <div class="stat"><b>120+</b><span data-i18n="stat_courts">ملعب شريك</span></div>
+            <div class="stat"><b>15</b><span data-i18n="stat_cities">مدينة</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<section class="page" id="page-courts">
+  <div class="container">
+    <div class="page-top" data-reveal>
+      <h1 class="page-hero-title" data-i18n="courts_page_title">اكتشف ملاعبك</h1>
+      <p class="page-hero-sub" data-i18n="courts_page_sub">تصفح مجموعتنا الكاملة من الملاعب الفاخرة وطبّق الفلاتر لإيجاد الخيار الأنسب لك.</p>
+    </div>
+    <div class="courts-toolbar">
+      <button class="filter-trigger" id="filterToggleBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="20" y2="12"/><line x1="12" y1="18" x2="20" y2="18"/><circle cx="6" cy="6" r="1.6" fill="currentColor"/><circle cx="10" cy="12" r="1.6" fill="currentColor"/><circle cx="14" cy="18" r="1.6" fill="currentColor"/></svg>
+        <span data-i18n="filters_btn">الفلاتر</span>
+      </button>
+      <div class="sport-tabs" id="sportTabs"></div>
+    </div>
+    <div class="filters-panel" id="filtersPanel">
+      <div class="filters-panel-inner">
+        <div class="filter-block">
+          <label data-i18n="filter_price">نطاق السعر (ر.س)</label>
+          <input type="range" id="priceRange" min="80" max="450" value="450">
+          <div class="range-row"><span>80</span><span id="priceRangeVal">450</span></div>
+        </div>
+        <div class="filter-block">
+          <label data-i18n="filter_rating">التقييم</label>
+          <div class="star-filter" id="ratingFilter">
+            <button data-r="0" class="active">All</button>
+            <button data-r="4">4+</button>
+            <button data-r="4.5">4.5+</button>
+            <button data-r="4.8">4.8+</button>
+          </div>
+        </div>
+        <div class="filter-block">
+          <label data-i18n="filter_location">الموقع</label>
+          <select id="locationFilter"><option value="" data-i18n="filter_all">الكل</option></select>
+        </div>
+        <div class="filter-block">
+          <label data-i18n="filter_available">متاح الآن فقط</label>
+          <div class="switch-row">
+            <span data-i18n="filter_available_toggle">إظهار المتاح فقط</span>
+            <div class="switch" id="availSwitch"></div>
+          </div>
+        </div>
+        <div class="filters-actions">
+          <button class="btn btn-ghost btn-sm" id="resetFiltersBtn" data-i18n="filter_reset">إعادة تعيين</button>
+          <button class="btn btn-primary btn-sm" id="applyFiltersBtn" data-i18n="filter_apply">تطبيق الفلاتر</button>
+        </div>
+      </div>
+    </div>
+    <div class="bento-courts" id="courtsPageGrid" style="margin-bottom:100px;"></div>
+  </div>
+</section>
+
+<section class="page" id="page-details">
+  <div class="container">
+    <div class="breadcrumb-bar">
+      <button data-nav="home" data-i18n="crumb_home">الرئيسية</button>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+      <button data-nav="courts" data-sport="all" data-i18n="crumb_courts">الملاعب</button>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+      <span id="crumbCurrent"></span>
+    </div>
+    <div class="details-grid" style="margin-bottom:100px;">
+      <div>
+        <div class="gallery-main"><img id="galleryMainImg" src="" alt=""></div>
+        <div class="gallery-thumbs" id="galleryThumbs"></div>
+        <div class="details-head">
+          <div>
+            <h1 id="detailsName"></h1>
+          </div>
+          <button class="heart-btn" id="detailsHeartBtn" style="position:static; background:var(--surface-2); box-shadow:var(--shadow-sm);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          </button>
+        </div>
+        <div class="details-meta-row">
+          <span class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9"/></svg><span id="detailsRating"></span></span>
+          <span class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span id="detailsLoc"></span></span>
+          <span class="item" id="detailsAvailBadge"></span>
+        </div>
+        <div class="details-tabs">
+          <button class="active" data-tab="about" data-i18n="details_about">نبذة</button>
+          <button data-tab="amenities" data-i18n="details_amenities">المرافق</button>
+          <button data-tab="hours" data-i18n="details_hours">أوقات العمل</button>
+          <button data-tab="reviews" data-i18n="details_reviews">التقييمات</button>
+          <button data-tab="location" data-i18n="details_location">الموقع</button>
+        </div>
+        <div class="detail-panel active" data-panel="about"><p id="detailsDesc"></p></div>
+        <div class="detail-panel" data-panel="amenities"><div class="amenity-grid" id="amenityGrid"></div></div>
+        <div class="detail-panel" data-panel="hours"><div class="hours-list" id="hoursList"></div></div>
+        <div class="detail-panel" data-panel="reviews"><div id="reviewsList"></div></div>
+        <div class="detail-panel" data-panel="location">
+          <div class="map-placeholder">
+            <div class="map-grid-lines"></div>
+            <svg class="pin" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          </div>
+        </div>
+        <div style="margin-top:60px;">
+          <h3 style="font-size:22px; margin-bottom:20px;" data-i18n="details_related">ملاعب مشابهة</h3>
+          <div class="related-row" id="relatedGrid"></div>
+        </div>
+      </div>
+      <div class="booking-box">
+        <h3 style="font-size:19px; margin-bottom:4px;" data-i18n="details_book_title">احجز الآن</h3>
+        <div class="booking-price-row"><b id="bookingPrice"></b><span data-i18n="card_per_hour">/ ساعة</span></div>
+        <label class="field-label" data-i18n="booking_date">اختر التاريخ</label>
+        <div class="date-chip-row" id="dateChipRow"></div>
+        <label class="field-label" data-i18n="booking_time">اختر الوقت</label>
+        <div class="time-grid" id="timeGrid"></div>
+        <label class="field-label" data-i18n="booking_duration">المدة</label>
+        <div class="duration-row" id="durationRow"></div>
+        <label class="field-label" data-i18n="booking_players">عدد اللاعبين</label>
+        <div class="stepper">
+          <button id="playersMinus">−</button>
+          <b id="playersCount">4</b>
+          <button id="playersPlus">+</button>
+        </div>
+        <div class="booking-summary-box">
+          <div class="sum-row"><span data-i18n="sum_price">سعر الساعة</span><span id="sumBase"></span></div>
+          <div class="sum-row"><span data-i18n="sum_duration">المدة</span><span id="sumDuration"></span></div>
+          <div class="sum-row"><span data-i18n="sum_service">رسوم الخدمة</span><span id="sumService"></span></div>
+          <div class="sum-row total"><span data-i18n="booking_total">الإجمالي</span><span id="sumTotal"></span></div>
+        </div>
+        <button class="btn btn-primary btn-block" style="margin-top:22px;" id="continueToPaymentBtn">
+          <span data-i18n="booking_continue">متابعة للدفع</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-favorites">
+  <div class="container">
+    <div class="page-top" data-reveal>
+      <h1 class="page-hero-title" data-i18n="favorites_title">مفضلتي</h1>
+      <p class="page-hero-sub" data-i18n="favorites_sub">جميع الملاعب التي أعجبتك في مكان واحد.</p>
+    </div>
+    <div class="bento-courts" id="favoritesGrid" style="margin-bottom:100px;"></div>
+    <div class="empty-state" id="favoritesEmpty" style="display:none;">
+      <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+      <h3 data-i18n="favorites_empty_title">لا توجد ملاعب في المفضلة بعد</h3>
+      <p data-i18n="favorites_empty_sub">اضغط على أيقونة القلب في أي ملعب لإضافته هنا والعودة إليه بسهولة لاحقًا.</p>
+      <button class="btn btn-primary" data-nav="courts" data-sport="all" data-i18n="favorites_browse">تصفح الملاعب</button>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-bookings">
+  <div class="container">
+    <div class="page-top" data-reveal>
+      <h1 class="page-hero-title" data-i18n="bookings_title">حجوزاتي</h1>
+      <p class="page-hero-sub" data-i18n="bookings_sub">تابع حجوزاتك القادمة والسابقة في مكان واحد.</p>
+    </div>
+    <div class="booking-tabs">
+      <button class="active" data-btab="upcoming" data-i18n="bookings_upcoming">القادمة</button>
+      <button data-btab="past" data-i18n="bookings_past">السابقة</button>
+    </div>
+    <div class="booking-list" id="bookingsList" style="margin-bottom:100px;"></div>
+    <div class="empty-state" id="bookingsEmpty" style="display:none;">
+      <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+      <h3 data-i18n="bookings_empty_title">لا توجد حجوزات بعد</h3>
+      <p data-i18n="bookings_empty_sub">ابدأ بحجز أول ملعب لك وستظهر تفاصيله هنا.</p>
+      <button class="btn btn-primary" data-nav="courts" data-sport="all" data-i18n="favorites_browse">تصفح الملاعب</button>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-payment">
+  <div class="container">
+    <div class="breadcrumb-bar">
+      <button data-nav="home" data-i18n="crumb_home">الرئيسية</button>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+      <span data-i18n="payment_title">الدفع</span>
+    </div>
+    <div id="paymentFormWrap">
+      <h1 class="page-hero-title" style="font-size:32px; margin-bottom:34px;" data-i18n="payment_title">إتمام الدفع</h1>
+      <div class="payment-grid" style="margin-bottom:100px;">
+        <div class="pay-summary-card">
+          <img id="paySummaryImg" src="" alt="">
+          <h3 id="paySummaryName" style="font-size:18px; margin-bottom:14px;"></h3>
+          <div class="sum-row"><span data-i18n="booking_date">التاريخ</span><span id="paySumDate"></span></div>
+          <div class="sum-row"><span data-i18n="booking_time">الوقت</span><span id="paySumTime"></span></div>
+          <div class="sum-row"><span data-i18n="booking_duration">المدة</span><span id="paySumDuration"></span></div>
+          <div class="sum-row"><span data-i18n="sum_price">السعر</span><span id="paySumPrice"></span></div>
+          <div class="sum-row"><span data-i18n="sum_service">رسوم الخدمة</span><span id="paySumService"></span></div>
+          <div class="sum-row total"><span data-i18n="booking_total">الإجمالي</span><span id="paySumTotal"></span></div>
+        </div>
+        <div>
+          <label class="field-label" data-i18n="payment_method">طريقة الدفع</label>
+          <div class="method-tabs" id="methodTabs">
+            <button class="method-tab active" data-method="visa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>Visa</button>
+            <button class="method-tab" data-method="mastercard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg>Mastercard</button>
+            <button class="method-tab" data-method="applepay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 8c-1 0-2 .6-2.7.6S12 8 11 8c-1.4 0-2.7.8-3.4 2C6.2 12.2 7 16 8.5 18.4c.7 1.1 1.6 2.3 2.7 2.3 1.1 0 1.5-.7 2.8-.7s1.6.7 2.8.7c1.1 0 1.9-1 2.6-2.1"/></svg>Apple Pay</button>
+            <button class="method-tab" data-method="mada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 15h4"/></svg>Mada</button>
+          </div>
+          <div id="cardVisualWrap">
+            <div class="card-visual">
+              <div class="chip-icon"></div>
+              <div class="num" id="cardVisualNum">•••• •••• •••• ••••</div>
+              <div class="bottom-row">
+                <div><span data-i18n="payment_card_holder">حامل البطاقة</span><b id="cardVisualHolder">YOUR NAME</b></div>
+                <div><span data-i18n="payment_expiry">تنتهي في</span><b id="cardVisualExp">MM/YY</b></div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-i18n="payment_card_number">رقم البطاقة</label>
+              <input type="text" id="cardNumberInput" maxlength="19" placeholder="0000 0000 0000 0000">
+            </div>
+            <div class="form-group">
+              <label data-i18n="payment_card_holder">اسم حامل البطاقة</label>
+              <input type="text" id="cardHolderInput" placeholder="Yousef Ahmed">
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label data-i18n="payment_expiry">تاريخ الانتهاء</label>
+                <input type="text" id="cardExpiryInput" maxlength="5" placeholder="MM/YY">
+              </div>
+              <div class="form-group">
+                <label data-i18n="payment_cvv">CVV</label>
+                <input type="text" id="cardCvvInput" maxlength="4" placeholder="123">
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" id="confirmPaymentBtn" style="margin-top:8px; padding:18px;">
+            <span data-i18n="payment_confirm">تأكيد الدفع</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="success-screen" id="successScreen" style="display:none;">
+      <div class="success-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h2 data-i18n="payment_success_title">تم تأكيد حجزك بنجاح</h2>
+      <p data-i18n="payment_success_sub">أرسلنا لك تفاصيل الحجز، ونتمنى لك تجربة رياضية رائعة!</p>
+      <div class="booking-id-box">
+        <span data-i18n="payment_booking_id">رقم الحجز</span>
+        <b id="bookingIdVal"></b>
+      </div>
+      <div style="display:flex; gap:12px;">
+        <button class="btn btn-primary" data-nav="bookings" data-i18n="payment_view_bookings">عرض حجوزاتي</button>
+        <button class="btn btn-ghost" data-nav="home" data-i18n="payment_done">العودة للرئيسية</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-profile">
+  <div class="container" style="margin-bottom:100px;">
+    <div class="profile-hero" data-reveal>
+      <div class="profile-avatar"><img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=200&auto=format&fit=crop&q=70" alt="profile"></div>
+      <div>
+        <h2 id="profileName">يوسف أحمد</h2>
+        <p id="profileEmail">youseffahem80@gmail.com</p>
+      </div>
+      <div class="profile-stats-row">
+        <div class="stat"><b id="profileBookingsCount">0</b><span data-i18n="profile_bookings_label">حجوزات</span></div>
+        <div class="stat"><b id="profileFavCount">0</b><span data-i18n="profile_fav_label">مفضلة</span></div>
+        <div class="stat"><b>1,240</b><span data-i18n="profile_points_label">نقاط</span></div>
+      </div>
+    </div>
+    <div class="profile-layout">
+      <div class="profile-tabs">
+        <button class="active" data-ptab="bookings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span data-i18n="profile_tab_bookings">حجوزاتي</span></button>
+        <button data-ptab="personal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span data-i18n="profile_tab_personal">البيانات الشخصية</span></button>
+        <button data-ptab="payments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span data-i18n="profile_tab_payments">طرق الدفع</span></button>
+        <button data-ptab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-i18n="profile_tab_settings">الإعدادات</span></button>
+        <button class="danger" id="logoutBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span data-i18n="profile_logout">تسجيل الخروج</span></button>
+      </div>
+      <div>
+        <div class="profile-panel active" data-ppanel="bookings">
+          <div class="booking-list" id="profileBookingsList"></div>
+        </div>
+        <div class="profile-panel" data-ppanel="personal">
+          <div class="form-group"><label data-i18n="profile_field_name">الاسم الكامل</label><input type="text" value="Yousef Ahmed"></div>
+          <div class="form-row-2">
+            <div class="form-group"><label data-i18n="profile_field_email">البريد الإلكتروني</label><input type="email" value="youseffahem80@gmail.com"></div>
+            <div class="form-group"><label data-i18n="profile_field_phone">رقم الجوال</label><input type="text" value="+966 5X XXX XXXX"></div>
+          </div>
+          <button class="btn btn-primary" id="saveProfileBtn" data-i18n="profile_save">حفظ التغييرات</button>
+        </div>
+        <div class="profile-panel" data-ppanel="payments">
+          <div class="pay-method-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <div><h5>Visa •••• 4821</h5><span data-i18n="profile_expires">تنتهي 09/28</span></div>
+          </div>
+          <div class="pay-method-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg>
+            <div><h5>Mastercard •••• 7734</h5><span data-i18n="profile_expires">تنتهي 03/27</span></div>
+          </div>
+          <button class="btn btn-ghost" data-i18n="profile_add_card">+ إضافة بطاقة جديدة</button>
+        </div>
+        <div class="profile-panel" data-ppanel="settings">
+          <div class="settings-row">
+            <div><h5 data-i18n="settings_lang">اللغة</h5><p data-i18n="settings_lang_desc">تحكم بلغة عرض الموقع</p></div>
+            <div class="lang-switch"><button data-lang="ar" class="active">AR</button><button data-lang="en">EN</button></div>
+          </div>
+          <div class="settings-row">
+            <div><h5 data-i18n="settings_dark">الوضع الداكن</h5><p data-i18n="settings_dark_desc">تبديل بين الوضع الفاتح والداكن</p></div>
+            <div class="switch" id="settingsThemeSwitch"></div>
+          </div>
+          <div class="settings-row">
+            <div><h5 data-i18n="settings_notif">إشعارات الحجز</h5><p data-i18n="settings_notif_desc">تلقي تنبيهات فورية عن حجوزاتك</p></div>
+            <div class="switch on"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand"><span class="brand-mark">K</span><span data-i18n="brand_name">Kourt</span></div>
+        <p data-i18n="footer_desc">منصتك الأولى لحجز أفضل الملاعب الرياضية الفاخرة بسهولة وسرعة.</p>
+        <div class="social-row">
+          <a href="#" aria-label="instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="twitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 5.8c-.7.3-1.5.6-2.3.7.8-.5 1.5-1.3 1.8-2.3-.8.5-1.6.8-2.5 1a4 4 0 0 0-6.8 3.6A11.3 11.3 0 0 1 3.9 4.9a4 4 0 0 0 1.2 5.3c-.6 0-1.3-.2-1.8-.5v.1a4 4 0 0 0 3.2 3.9c-.6.1-1.2.2-1.8 0a4 4 0 0 0 3.7 2.7A8 8 0 0 1 2 18.4a11.3 11.3 0 0 0 6.1 1.8c7.3 0 11.3-6 11.3-11.3v-.5c.8-.6 1.4-1.3 1.9-2.1z"/></svg></a>
+          <a href="#" aria-label="tiktok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 3v9.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M16 3c0 2.5 2 4.5 4.5 4.5"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_explore">استكشف</h4>
+        <a href="#" data-nav="home" data-i18n="nav_home">الرئيسية</a>
+        <a href="#" data-nav="courts" data-sport="all" data-i18n="nav_courts">الملاعب</a>
+        <a href="#" data-nav="courts" data-sport="padel" data-i18n="nav_padel">البادل</a>
+        <a href="#" data-nav="courts" data-sport="tennis" data-i18n="nav_tennis">التنس</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_account">حسابي</h4>
+        <a href="#" data-nav="favorites" data-i18n="nav_favorites">المفضلة</a>
+        <a href="#" data-nav="bookings" data-i18n="nav_bookings">حجوزاتي</a>
+        <a href="#" data-nav="profile" data-i18n="profile">الملف الشخصي</a>
+        <a href="#" data-nav="courts" data-sport="all" data-i18n="nav_tournaments">البطولات</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_support">الدعم</h4>
+        <a href="#" data-i18n="footer_support_link">مركز المساعدة</a>
+        <a href="#" data-i18n="footer_privacy">سياسة الخصوصية</a>
+        <a href="#" data-i18n="footer_terms">الشروط والأحكام</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_contact">تواصل معنا</h4>
+        <a href="mailto:youseffahem80@gmail.com">youseffahem80@gmail.com</a>
+        <p style="font-size:14px; color:var(--text-mute); margin-top:6px;" data-i18n="footer_made_by">صُمم بشغف بواسطة يوسف</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span id="footerCopyright">© 2026 Yousef. All rights reserved.</span>
+      <div class="legal-links">
+        <a href="#" data-i18n="footer_privacy">سياسة الخصوصية</a>
+        <a href="#" data-i18n="footer_terms">الشروط والأحكام</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-stack" id="toastStack"></div>
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <p data-i18n="payment_processing">جاري معالجة الدفع...</p>
+</div>
+
+<script>
+const SPORT_ICONS = {
+  padel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><line x1="15" y1="15" x2="21" y2="21"/></svg>',
+  tennis:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M4 8c3 2 13 2 16 0M4 16c3-2 13-2 16 0"/></svg>',
+  football:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7l3.5 2.5-1.3 4.1H9.8L8.5 9.5z"/></svg>',
+  basketball:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3.6 3.6 3.6 9.2 0 12.8M18.4 5.6c-3.6 3.6-3.6 9.2 0 12.8"/></svg>',
+  sports:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>'
+};
+
+const CATEGORIES = [
+  {id:'padel', name:{ar:'بادل',en:'Padel'}, sub:{ar:'ملاعب فاخرة مزودة بأحدث المعدات',en:'Premium courts, top-tier gear'}, count:4, image:'https://images.unsplash.com/photo-1709587824751-dd30420f5cf3?w=900&auto=format&fit=crop&q=80'},
+  {id:'tennis', name:{ar:'تنس',en:'Tennis'}, sub:{ar:'ملاعب احترافية بمساحات مثالية',en:'Pro-grade courts, perfect footing'}, count:3, image:'https://images.unsplash.com/photo-1499510318569-1a3d67dc3976?w=900&auto=format&fit=crop&q=80'},
+  {id:'football', name:{ar:'كرة قدم',en:'Football'}, sub:{ar:'ملاعب عشب طبيعي وصناعي حديثة',en:'Modern turf & grass pitches'}, count:4, image:'https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=900&auto=format&fit=crop&q=80'},
+  {id:'basketball', name:{ar:'كرة سلة',en:'Basketball'}, sub:{ar:'صالات داخلية وخارجية متطورة',en:'Indoor & outdoor top courts'}, count:3, image:'https://images.unsplash.com/photo-1533923156502-be31530547c4?w=900&auto=format&fit=crop&q=80'},
+  {id:'sports', name:{ar:'رياضات متنوعة',en:'More Sports'}, sub:{ar:'اكتشف رياضات إضافية بالقرب منك',en:'Discover more sports nearby'}, count:2, image:'https://images.unsplash.com/photo-1617144520113-88ae706a86eb?w=900&auto=format&fit=crop&q=80'}
+];
+
+const COURTS = [
+{id:'p1', sport:'padel', name:{ar:'بادل إليت مارينا',en:'Padel Elite Marina'}, city:{ar:'دبي مارينا',en:'Dubai Marina'}, price:180, rating:4.9, reviews:214, available:true, size:'big',
+ image:'https://images.unsplash.com/photo-1709587824751-dd30420f5cf3?w=1200&auto=format&fit=crop&q=80',
+ gallery:['https://images.unsplash.com/photo-1709587824751-dd30420f5cf3?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1646649853703-7645147474ba?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1658723826297-fe4d1b1e6600?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1689942963385-f5bd03f3b270?w=1200&auto=format&fit=crop&q=80'],
+ desc:{ar:'ملعب بادل بمواصفات بطولية، زجاج مقاوم للصدمات وإضاءة LED احترافية تمنحك تجربة لعب فاخرة في أي وقت من اليوم.',en:'A championship-grade padel court with impact-resistant glass and professional LED lighting for a premium play experience day or night.'},
+ amenities:{ar:['مواقف سيارات','دشّات فاخرة','إضاءة ليلية','تأجير معدات','كافيه','واي فاي مجاني'],en:['Parking','Premium showers','Night lighting','Gear rental','Café','Free Wi-Fi']},
+ hours:'06:00 - 24:00'},
+{id:'p2', sport:'padel', name:{ar:'سكاي لاين بادل كلوب',en:'Skyline Padel Club'}, city:{ar:'الرياض',en:'Riyadh'}, price:150, rating:4.7, reviews:158, available:true, size:'normal',
+ image:'https://images.unsplash.com/photo-1646649853703-7645147474ba?w=1200&auto=format&fit=crop&q=80',
+ gallery:['https://images.unsplash.com/photo-1646649853703-7645147474ba?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1709587825415-814c2d7cfce7?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1658491830143-72808ca237e3?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1759355456246-6937354a395d?w=1200&auto=format&fit=crop&q=80'],
+ desc:{ar:'ملعب بادل داخلي مكيف بالكامل مع أرضية عشب صناعي عالية الجودة مثالية لكل المستويات.',en:'Fully air-conditioned indoor padel court with premium artificial turf, ideal for every skill level.'},
+ amenities:{ar:['تكييف كامل','مواقف سيارات','تأجير معدات','غرف تبديل ملابس'],en:['Full AC','Parking','Gear rental','Changing rooms']},
+ hours:'08:00 - 23:00'},
+{id:'p3', sport:'padel', name:{ar:'بادل بريميوم كورت',en:'Padel Premium Court'}, city:{ar:'جدة',en:'Jeddah'}, price:165, rating:4.6, reviews:97, available:false, size:'normal',
+ image:'https://images.unsplash.com/photo-1658491830143-72808ca237e3?w=1200&auto=format&fit=crop&q=80',
+ gallery:['https://images.unsplash.com/photo-1658491830143-72808ca237e3?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1658723826297-fe4d1b1e6600?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1709587825415-814c2d7cfce7?w=1200&auto=format&fit=crop&q=80'],
+ desc:{ar:'إطلالة بحرية ساحرة مع أرضية زرقاء أصلية ومعايير دولية لملاعب البادل.',en:'Stunning sea views with an authentic blue floor built to international padel standards.'},
+ amenities:{ar:['إطلالة بحرية','كافيه','مواقف سيارات','واي فاي مجاني'],en:['Sea view','Café','Parking','Free Wi-Fi']},
+ hours:'07:00 - 23:30'},
+{id:'p4', sport:'padel', name:{ar:'نادي بادل النخبة',en:'Elite Padel House'}, city:{ar:'أبوظبي',en:'Abu Dhabi'}, price:195, rating:4.8, reviews:132, available:true, size:'normal',
+ image:'https://images.unsplash.com/photo-1709587825415-814c2d7cfce7?w=1200&auto=format&fit=crop&q=80',
+ gallery:['https://images.unsplash.com/photo-1709587825415-814c2d7cfce7?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1759355456246-6937354a395d?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1510846699902-9211b99dac11?w=1200&auto=format&fit=crop&q=80'],
+ desc:{ar:'ملعب بادل خارجي بتصميم عصري وشبكة احترافية مع نظام حجز ذكي.',en:'Outdoor padel court with a modern design and pro-spec netting with smart booking.'},
+ amenities:{ar:['إضاءة ليلية','مدرب متاح','مواقف سيارات','دشّات'],en:['Night lighting','Coach available','Parking','Showers']},
+ hours:'06:00 - 24:00'},
+{id:'t1', sport:'tennis', name:{ar:'رويال تنس جاردن',en:'Royal Tennis Garden'}, city:{ar:'الرياض',en:'Riyadh'}, price:140, rating:4.9, reviews:301, available:true, size:'normal',
+ image:'https://images.unsplash.com/photo-1499510318569-1a3d67dc3976?w=1200&auto=format&fit=crop&q=80',
+ gallery:['https://images.unsplash.com/photo-1499510318569-1a3d67dc3976?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1547934045-2942d193cb49?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1541744573515-478c959628a0?w=1200&auto=format&fit=crop&q=80'],
+ desc:{ar:'ملعب تنس محاط بأشجار خضراء يمنحك أجواءً هادئة واحترافية للتدريب والمباريات.',en:'A tree-lined tennis court offering a calm, professional setting for training and matches.'},
+ amenities:{ar:['إضاءة ليلية','مدرب متاح','مواقف سيارات','تأجير معدات'],en:['Night lighting','Coach available','Parking','Gear rental']},
+ hours:'06:00 - 23:00'},
+{id:'t2', sport:'tennis', name:{ar:'إيس تنس أرينا',en:'Ace Tennis Arena'}, city:{ar:'دبي مارينا',en:'Dubai Marina'}, price:160, rating:4.7, reviews:189, available:true, size:'big',
+ image:'https://images.unsplash.com/photo-1545151414-8a948e1ea54f?w=1200&auto=format&fit=crop&q=80',
+ gallery:['https://images.unsplash.com/photo-1545151414-8a948e1ea54f?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1595435742656-5272d0b3fa82?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1620742820748-87c09249a72a?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=1200&auto=format&fit=crop&q=80'],
+ desc:{ar:'ملعب تنس بمواصفات بطولية مع مدرجات صغيرة وإضاءة عالية الجودة للمباريات المسائية.',en:'Championship-spec tennis court with small stands and high-quality lighting for evening matches.'},
+ amenities:{ar:['مدرجات','إضاءة ليلية','كافيه','مواقف سيارات'],en:['Spectator stands','Night lighting','Café','Parking']},
+ hours:'06:00 - 24:00'},
+{id:'t3', sport:'tennis', name:{ar:'جراند كورت تنس',en:'Grand Court Tennis'}, city:{ar:'الشارقة',en:'Sharjah'}, price:125, rating:4.5, reviews:88, available:false, size:'normal',
+ image:'https://images.unsplash.com/photo-1620742820748-87c09249a72a?w=1200&auto=format&fit=crop&q=80',
+ gallery:['https://images.unsplash.com/photo-1620742820748-87c09249a72a?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1547934045-2942d193cb49?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1541744573515-478c959628a0?w=1200&auto=format&fit=crop&q=80'],
+ desc:{ar:'أرضية طينية أصلية توفر تجربة لعب كلاسيكية بمعايير عالمية.',en:'Authentic clay flooring for a classic playing experience with global standards.'},
+ amenities:{ar:['أرضية طينية','مواقف سيارات','دشّات','تأجير معدات'],en:['Clay surface','Parking','Showers','Gear rental']},
+ hours:'07:00 - 22:00'},
+{id:'f1', sport:'football', name:{ar:'ملعب داون تاون لكرة القدم',en:'Downtown Football Pitch'}, city:{ar:'جدة',en:'Jeddah'}, price:280, rating:4.8, reviews:265, available:true, size:'big',
+ image:'https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200&auto=format&fit=crop&q=80',
+ gallery:['https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1556056504-5c7696c4c28d?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1517747614396-d21a78b850e8?w=1200&auto=format&fit=crop&q=80'],
+ desc:{ar:'ملعب كرة قدم بعشب طبيعي فاخر بمقاسات دولية، مثالي لمباريات الفرق الكاملة.',en:'A premium natural-grass football pitch with international dimensions, perfect for full-team matches.'},
+ amenities:{ar:['عشب طبيعي','إضاءة ليلية','غرف تبديل ملابس','مواقف سيارات'],en:['Natural grass','Night lighting','Changing rooms','Parking']},
+ hours:'06:00 - 24:00'},
+{id:'f2', sport:'football', name:{ar:'استاد فيكتوري',en:'Victory Stadium'}, city:{ar:'الرياض',en:'Riyadh'}, price:350, rating:4.9, reviews:412, available:true, size:'normal',
+ image:'https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?w=1200&auto=format&fit=crop&q=80',
+ gallery:['https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1599158150601-1417ebbaafdd?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1709431511265-20e72ac61182?w=1200&auto=format&fit=crop&q=80'],
+ desc:{ar:'استاد شبه احترافي بمدرجات كاملة يمنحك أجواء المباريات الكبرى.',en:'A semi-pro stadium with full stands, delivering big-match energy.'},
+ amenities:{ar:['مدرجات كاملة','إضاءة كشافات','كافيه','مواقف واسعة'],en:['Full stands','Floodlights','Café','Ample parking']},
+ hours:'08:00 - 23:00'},
+{id:'f3', sport:'football', name:{ar:'ملعب الوادي الأخضر',en:'Green Valley Ground'}, city:{ar:'أبوظبي',en:'Abu Dhabi'}, price:260, rating:4.6, reviews:150, available:true, size:'normal',
+ image:'https://images.unsplash.com/photo-1517747614396-d21a78b850e8?w=1200&auto=format&fit=crop&q=80',
+ gallery:['https://images.unsplash.com/photo-1517747614396-d21a78b850e8?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1556056504-5c7696c4c28d?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=1200&auto=format&fit=crop&q=80'],
+ desc:{ar:'ملعب عشب صناعي حديث بإضاءة ساطعة يناسب المباريات المسائية.',en:'A modern artificial-turf pitch with bright lighting, great for evening matches.'},
+ amenities:{ar:['عشب صناعي','إضاءة ليلية','مواقف سيارات','دشّات'],en:['Artificial turf','Night lighting','Parking','Showers']},
+ hours:'06:00 - 23:30'},
+{id:'f4', sport:'football', name:{ar:'ملعب أبطال الرياض',en:'Champions Riyadh Arena'}, city:{ar:'الرياض',en:'Riyadh'}, price:400, rating:4.9, reviews:503, available:false, size:'normal',
+ image:'https://images.unsplash.com/photo-1556056504-5c7696c4c28d?w=1200&auto=format&fit=crop&q=80',
+ gallery:['https://images.unsplash.com/photo-1556056504-5c7696c4c28d?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?w=1200&auto=format&fit=crop&q=80'],
+ desc:{ar:'أفخم ملاعب كرة القدم في المدينة بمواصفات بطولية كاملة.',en:"The city's finest football pitch, built to full championship spec."},
+ amenities:{ar:['مقاعد VIP','إضاءة كشافات','كافيه فاخر','أمن خاص'],en:['VIP seating','Floodlights','Premium café','Private security']},
+ hours:'24 ساعة'},
+{id:'b1', sport:'basketball', name:{ar:'ملعب النخبة لكرة السلة',en:'Elite Basketball Court'}, city:{ar:'دبي مارينا',en:'Dubai Marina'}, price:170, rating:4.7, reviews:176, available:true, size:'normal',
+ image:'https://images.unsplash.com/photo-1533923156502-be31530547c4?w=1200&auto=format&fit=crop&q=80',
+ gallery:['https://images.unsplash.com/photo-1533923156502-be31530547c4?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1546519638-68e109498ffc?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1608245449230-4ac19066d2d0?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1577416412292-747c6607f055?w=1200&auto=format&fit=crop&q=80'],
+ desc:{ar:'صالة كرة سلة داخلية بأرضية خشبية احترافية ونظام تكييف متطور.',en:'Indoor basketball hall with a professional wood floor and advanced AC.'},
+ amenities:{ar:['أرضية خشبية','تكييف كامل','غرف تبديل ملابس','مواقف سيارات'],en:['Wood flooring','Full AC','Changing rooms','Parking']},
+ hours:'08:00 - 24:00'},
+{id:'b2', sport:'basketball', name:{ar:'داون تاون هوبس أرينا',en:'Downtown Hoops Arena'}, city:{ar:'جدة',en:'Jeddah'}, price:145, rating:4.5, reviews:120, available:true, size:'normal',
+ image:'https://images.unsplash.com/photo-1504450758481-7338eba7524a?w=1200&auto=format&fit=crop&q=80',
+ gallery:['https://images.unsplash.com/photo-1504450758481-7338eba7524a?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1600534220378-df36338afc40?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1615174438196-b3538fe68737?w=1200&auto=format&fit=crop&q=80'],
+ desc:{ar:'ملعب كرة سلة داخلي يتسع لمباريات 5 ضد 5 مع إضاءة LED متطورة.',en:'Indoor basketball court sized for 5v5 games with advanced LED lighting.'},
+ amenities:{ar:['إضاءة LED','مواقف سيارات','دشّات','تأجير معدات'],en:['LED lighting','Parking','Showers','Gear rental']},
+ hours:'09:00 - 23:00'},
+{id:'b3', sport:'basketball', name:{ar:'سكاي لاين باسكتبول',en:'Skyline Basketball Court'}, city:{ar:'أبوظبي',en:'Abu Dhabi'}, price:155, rating:4.6, reviews:99, available:false, size:'normal',
+ image:'https://images.unsplash.com/photo-1608245449230-4ac19066d2d0?w=1200&auto=format&fit=crop&q=80',
+ gallery:['https://images.unsplash.com/photo-1608245449230-4ac19066d2d0?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1577416412292-747c6607f055?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1533923156502-be31530547c4?w=1200&auto=format&fit=crop&q=80'],
+ desc:{ar:'ملعب خارجي بإطلالة بانورامية على أفق المدينة، مثالي للتجمعات المسائية.',en:'Outdoor court with panoramic skyline views, perfect for evening games.'},
+ amenities:{ar:['إطلالة بانورامية','إضاءة ليلية','مواقف سيارات','كافيه قريب'],en:['Panoramic view','Night lighting','Parking','Nearby café']},
+ hours:'10:00 - 23:00'},
+{id:'s1', sport:'sports', name:{ar:'مجمع الرياضات المتعددة',en:'Multi-Sport Complex'}, city:{ar:'الرياض',en:'Riyadh'}, price:200, rating:4.6, reviews:143, available:true, size:'normal',
+ image:'https://images.unsplash.com/photo-1617144520113-88ae706a86eb?w=1200&auto=format&fit=crop&q=80',
+ gallery:['https://images.unsplash.com/photo-1617144520113-88ae706a86eb?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1596559562942-fef1cd1a0171?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1610729866389-fbf90649c302?w=1200&auto=format&fit=crop&q=80'],
+ desc:{ar:'مضمار جري وصالات متعددة الأغراض تناسب كافة الأنشطة الرياضية.',en:'A running track and multipurpose halls suited to every kind of activity.'},
+ amenities:{ar:['مضمار جري','صالة لياقة','مواقف سيارات','دشّات'],en:['Running track','Fitness hall','Parking','Showers']},
+ hours:'05:00 - 24:00'},
+{id:'s2', sport:'sports', name:{ar:'أكاديمية الأبطال الرياضية',en:'Champions Sports Academy'}, city:{ar:'دبي مارينا',en:'Dubai Marina'}, price:220, rating:4.8, reviews:167, available:true, size:'normal',
+ image:'https://images.unsplash.com/photo-1610729866389-fbf90649c302?w=1200&auto=format&fit=crop&q=80',
+ gallery:['https://images.unsplash.com/photo-1610729866389-fbf90649c302?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1566577739112-5180d4bf9390?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1617144520113-88ae706a86eb?w=1200&auto=format&fit=crop&q=80'],
+ desc:{ar:'مجمع رياضي متكامل يجمع بين عدة ملاعب ومدربين محترفين لكل الأعمار.',en:'A full sports complex combining several courts with pro coaches for all ages.'},
+ amenities:{ar:['مدربون محترفون','مواقف سيارات','كافيه','دشّات'],en:['Pro coaches','Parking','Café','Showers']},
+ hours:'06:00 - 23:00'}
+];
+
+const CITIES = [...new Set(COURTS.map(c=>JSON.stringify(c.city)))].map(s=>JSON.parse(s));
+
+const DICT = {
+ar:{
+brand_name:'Kourt', promo_text:'احجز ملعبك الآن واستمتع بتجربة رياضية مختلفة',
+nav_home:'الرئيسية', nav_courts:'الملاعب', nav_padel:'البادل', nav_tennis:'التنس', nav_tournaments:'البطولات', nav_offers:'عروض', nav_favorites:'مفضلة', nav_bookings:'حجوزاتي', profile:'الملف الشخصي',
+search_title:'ابحث عن ملعبك المثالي', search_placeholder:'ابحث عن ملعب، مدينة، أو نوع رياضة...', search_city:'المدينة', search_sport:'نوع الرياضة', search_date:'التاريخ', search_no_results:'لم نجد نتائج مطابقة، جرّب كلمات أخرى.',
+notifications_title:'الإشعارات',
+hero_eyebrow:'أكثر من 120 ملعب فاخر بانتظارك',
+hero_title_1:'ملعبك القادم', hero_title_2:'يبدأ من هنا',
+hero_subtitle:'منصة واحدة لاكتشاف وحجز أفضل ملاعب البادل والتنس وكرة القدم وكرة السلة في مدينتك خلال ثوانٍ معدودة.',
+hero_cta_book:'احجز ملعبك الآن', hero_cta_explore:'استكشف الملاعب',
+hero_rating_label:'أفضل الملاعب<br>تقييمًا', hero_stat1_label:'ملعب', hero_stat2_label:'حجز مكتمل', hero_live_label:'42 حجز نشط الآن',
+categories_eyebrow:'اختر رياضتك', categories_title:'استكشف حسب نوع الرياضة', categories_subtitle:'من ملاعب البادل الفاخرة إلى الملاعب متعددة الاستخدامات، كل ما تحتاجه في مكان واحد.',
+courts_eyebrow:'الأكثر طلبًا', courts_title:'اكتشف أفضل الملاعب', courts_see_all:'عرض كل الملاعب',
+community_eyebrow:'تجربة متكاملة', community_title:'احجز، العب، واستمتع دون أي تعقيد', community_desc:'نوفر لك تجربة حجز سلسة من البداية للنهاية — بحث ذكي، دفع آمن، وإشعارات فورية تبقيك على اطلاع بكل تفاصيل حجوزاتك.',
+stat_rating:'متوسط التقييم', stat_courts:'ملعب شريك', stat_cities:'مدينة',
+courts_page_title:'اكتشف ملاعبك', courts_page_sub:'تصفح مجموعتنا الكاملة من الملاعب الفاخرة وطبّق الفلاتر لإيجاد الخيار الأنسب لك.',
+filters_btn:'الفلاتر', filter_price:'نطاق السعر (ر.س)', filter_rating:'التقييم', filter_location:'الموقع', filter_all:'الكل', filter_available:'متاح الآن فقط', filter_available_toggle:'إظهار المتاح فقط', filter_reset:'إعادة تعيين', filter_apply:'تطبيق الفلاتر',
+filter_sport_all:'الكل',
+card_available_today:'متاح اليوم', card_unavailable:'غير متاح', card_book_now:'احجز الآن', card_per_hour:'/ ساعة',
+favorites_title:'مفضلتي', favorites_sub:'جميع الملاعب التي أعجبتك في مكان واحد.', favorites_empty_title:'لا توجد ملاعب في المفضلة بعد', favorites_empty_sub:'اضغط على أيقونة القلب في أي ملعب لإضافته هنا والعودة إليه بسهولة لاحقًا.', favorites_browse:'تصفح الملاعب',
+bookings_title:'حجوزاتي', bookings_sub:'تابع حجوزاتك القادمة والسابقة في مكان واحد.', bookings_upcoming:'القادمة', bookings_past:'السابقة', bookings_empty_title:'لا توجد حجوزات بعد', bookings_empty_sub:'ابدأ بحجز أول ملعب لك وستظهر تفاصيله هنا.', booking_view_details:'عرض التفاصيل',
+status_confirmed:'مؤكد', status_completed:'مكتمل', status_cancelled:'ملغى',
+crumb_home:'الرئيسية', crumb_courts:'الملاعب',
+details_about:'نبذة', details_amenities:'المرافق', details_hours:'أوقات العمل', details_reviews:'التقييمات', details_location:'الموقع', details_related:'ملاعب مشابهة', details_book_title:'احجز الآن',
+booking_date:'اختر التاريخ', booking_time:'اختر الوقت', booking_duration:'المدة', booking_players:'عدد اللاعبين', booking_total:'الإجمالي', booking_continue:'متابعة للدفع',
+sum_price:'سعر الساعة', sum_duration:'المدة', sum_service:'رسوم الخدمة',
+payment_title:'الدفع', payment_summary:'ملخص الحجز', payment_method:'طريقة الدفع', payment_card_number:'رقم البطاقة', payment_card_holder:'اسم حامل البطاقة', payment_expiry:'تاريخ الانتهاء', payment_cvv:'رمز الأمان CVV', payment_confirm:'تأكيد الدفع', payment_processing:'جاري معالجة الدفع...',
+payment_success_title:'تم تأكيد حجزك بنجاح', payment_success_sub:'أرسلنا لك تفاصيل الحجز، ونتمنى لك تجربة رياضية رائعة!', payment_booking_id:'رقم الحجز', payment_view_bookings:'عرض حجوزاتي', payment_done:'العودة للرئيسية',
+profile_bookings_label:'حجوزات', profile_fav_label:'مفضلة', profile_points_label:'نقاط',
+profile_tab_bookings:'حجوزاتي', profile_tab_personal:'البيانات الشخصية', profile_tab_payments:'طرق الدفع', profile_tab_settings:'الإعدادات', profile_logout:'تسجيل الخروج',
+profile_field_name:'الاسم الكامل', profile_field_email:'البريد الإلكتروني', profile_field_phone:'رقم الجوال', profile_save:'حفظ التغييرات', profile_expires:'تنتهي', profile_add_card:'+ إضافة بطاقة جديدة',
+settings_lang:'اللغة', settings_lang_desc:'تحكم بلغة عرض الموقع', settings_dark:'الوضع الداكن', settings_dark_desc:'تبديل بين الوضع الفاتح والداكن', settings_notif:'إشعارات الحجز', settings_notif_desc:'تلقي تنبيهات فورية عن حجوزاتك',
+footer_desc:'منصتك الأولى لحجز أفضل الملاعب الرياضية الفاخرة بسهولة وسرعة.', footer_explore:'استكشف', footer_account:'حسابي', footer_support:'الدعم', footer_support_link:'مركز المساعدة', footer_privacy:'سياسة الخصوصية', footer_terms:'الشروط والأحكام', footer_contact:'تواصل معنا', footer_made_by:'صُمم بشغف بواسطة يوسف',
+toast_fav_added:'تمت إضافة الملعب إلى المفضلة', toast_fav_removed:'تمت إزالة الملعب من المفضلة',
+toast_booking_confirmed:'تم تأكيد حجزك بنجاح', toast_lang_changed:'تم تغيير اللغة', toast_theme_changed:'تم تغيير المظهر',
+toast_profile_saved:'تم حفظ بياناتك بنجاح', toast_logout:'تم تسجيل الخروج بنجاح', toast_card_invalid:'يرجى تعبئة جميع بيانات البطاقة',
+notif_1_title:'تم تأكيد حجزك', notif_1_body:'تم تأكيد حجزك في ملعب رويال تنس جاردن غدًا الساعة 6 مساءً.',
+notif_2_title:'تذكير بحجزك', notif_2_body:'لديك حجز غدًا في ملعب إيليت بادل ماريناـ لا تنسَ إحضار معداتك.',
+notif_3_title:'خصم جديد', notif_3_body:'خصم 20٪ على ملعبك المفضل هذا الأسبوع فقط.',
+notif_4_title:'عرض رياضي جديد', notif_4_body:'انضم إلى بطولة البادل المفتوحة وربح جوائز قيمة.',
+time_ago_now:'الآن', time_ago_1h:'قبل ساعة', time_ago_3h:'قبل 3 ساعات', time_ago_1d:'أمس',
+weekday_short:['أحد','اثن','ثلا','أرب','خمي','جمع','سبت'],
+month_short:['ينا','فبر','مار','أبر','ماي','يون','يول','أغس','سبت','أكت','نوف','ديس']
+},
+en:{
+brand_name:'Kourt', promo_text:'Book your court now and enjoy a different sports experience',
+nav_home:'Home', nav_courts:'Courts', nav_padel:'Padel', nav_tennis:'Tennis', nav_tournaments:'Tournaments', nav_offers:'Offers', nav_favorites:'Favorites', nav_bookings:'My Bookings', profile:'Profile',
+search_title:'Find your perfect court', search_placeholder:'Search a court, city, or sport...', search_city:'City', search_sport:'Sport', search_date:'Date', search_no_results:'No matching results, try different keywords.',
+notifications_title:'Notifications',
+hero_eyebrow:'120+ premium courts waiting for you',
+hero_title_1:'Your next match', hero_title_2:'starts right here',
+hero_subtitle:'One platform to discover and book the best padel, tennis, football and basketball courts in your city — in seconds.',
+hero_cta_book:'Book your court', hero_cta_explore:'Explore courts',
+hero_rating_label:'Top rated<br>courts', hero_stat1_label:'Courts', hero_stat2_label:'Bookings made', hero_live_label:'42 active bookings now',
+categories_eyebrow:'Pick your sport', categories_title:'Explore by sport type', categories_subtitle:'From premium padel courts to multi-purpose fields, everything you need in one place.',
+courts_eyebrow:'Most booked', courts_title:'Discover the best courts', courts_see_all:'View all courts',
+community_eyebrow:'End-to-end experience', community_title:'Book, play, and enjoy — hassle free', community_desc:'A seamless booking journey from start to finish — smart search, secure payment, and instant notifications keeping you up to date.',
+stat_rating:'Average rating', stat_courts:'Partner courts', stat_cities:'Cities',
+courts_page_title:'Discover your courts', courts_page_sub:'Browse our full collection of premium courts and apply filters to find your perfect match.',
+filters_btn:'Filters', filter_price:'Price range (SAR)', filter_rating:'Rating', filter_location:'Location', filter_all:'All', filter_available:'Available now only', filter_available_toggle:'Show available only', filter_reset:'Reset', filter_apply:'Apply filters',
+filter_sport_all:'All',
+card_available_today:'Available today', card_unavailable:'Unavailable', card_book_now:'Book now', card_per_hour:'/ hour',
+favorites_title:'My Favorites', favorites_sub:'All the courts you loved, in one place.', favorites_empty_title:'No favorite courts yet', favorites_empty_sub:'Tap the heart icon on any court to save it here for easy access later.', favorites_browse:'Browse courts',
+bookings_title:'My Bookings', bookings_sub:'Track your upcoming and past bookings in one place.', bookings_upcoming:'Upcoming', bookings_past:'Past', bookings_empty_title:'No bookings yet', bookings_empty_sub:'Book your first court and it will show up here.', booking_view_details:'View details',
+status_confirmed:'Confirmed', status_completed:'Completed', status_cancelled:'Cancelled',
+crumb_home:'Home', crumb_courts:'Courts',
+details_about:'About', details_amenities:'Amenities', details_hours:'Working hours', details_reviews:'Reviews', details_location:'Location', details_related:'Related courts', details_book_title:'Book now',
+booking_date:'Select date', booking_time:'Select time', booking_duration:'Duration', booking_players:'Players', booking_total:'Total', booking_continue:'Continue to payment',
+sum_price:'Hourly rate', sum_duration:'Duration', sum_service:'Service fee',
+payment_title:'Payment', payment_summary:'Booking summary', payment_method:'Payment method', payment_card_number:'Card number', payment_card_holder:'Card holder name', payment_expiry:'Expiry date', payment_cvv:'CVV', payment_confirm:'Confirm payment', payment_processing:'Processing payment...',
+payment_success_title:'Your booking is confirmed', payment_success_sub:'We sent you the booking details — enjoy your game!', payment_booking_id:'Booking ID', payment_view_bookings:'View my bookings', payment_done:'Back to home',
+profile_bookings_label:'Bookings', profile_fav_label:'Favorites', profile_points_label:'Points',
+profile_tab_bookings:'My Bookings', profile_tab_personal:'Personal Info', profile_tab_payments:'Payment Methods', profile_tab_settings:'Settings', profile_logout:'Log out',
+profile_field_name:'Full name', profile_field_email:'Email', profile_field_phone:'Phone number', profile_save:'Save changes', profile_expires:'Expires', profile_add_card:'+ Add new card',
+settings_lang:'Language', settings_lang_desc:'Control the site display language', settings_dark:'Dark mode', settings_dark_desc:'Switch between light and dark mode', settings_notif:'Booking notifications', settings_notif_desc:'Get instant alerts about your bookings',
+footer_desc:'Your first destination to book the best premium sports courts, fast and easy.', footer_explore:'Explore', footer_account:'Account', footer_support:'Support', footer_support_link:'Help center', footer_privacy:'Privacy policy', footer_terms:'Terms & conditions', footer_contact:'Contact', footer_made_by:'Crafted with passion by Yousef',
+toast_fav_added:'Court added to favorites', toast_fav_removed:'Court removed from favorites',
+toast_booking_confirmed:'Your booking is confirmed', toast_lang_changed:'Language changed', toast_theme_changed:'Theme changed',
+toast_profile_saved:'Your info was saved', toast_logout:'You have been logged out', toast_card_invalid:'Please fill in all card details',
+notif_1_title:'Booking confirmed', notif_1_body:'Your booking at Royal Tennis Garden is confirmed for tomorrow at 6 PM.',
+notif_2_title:'Booking reminder', notif_2_body:"You have a booking tomorrow at Padel Elite Marina — don't forget your gear.",
+notif_3_title:'New discount', notif_3_body:'20% off your favorite court, this week only.',
+notif_4_title:'New sports offer', notif_4_body:'Join the open padel tournament and win great prizes.',
+time_ago_now:'Now', time_ago_1h:'1 hour ago', time_ago_3h:'3 hours ago', time_ago_1d:'Yesterday',
+weekday_short:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+month_short:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
+}
+};
+
+const state = {
+  lang: localStorage.getItem('kourt_lang') || 'ar',
+  theme: localStorage.getItem('kourt_theme') || 'light',
+  favorites: JSON.parse(localStorage.getItem('kourt_favorites') || '[]'),
+  bookings: JSON.parse(localStorage.getItem('kourt_bookings') || 'null') || seedBookings(),
+  page: 'home',
+  currentSport: 'all',
+  currentCourtId: null,
+  pendingBooking: null,
+  filters:{ price:450, rating:0, location:'', availableOnly:false },
+  activeGalleryIdx:0,
+  bookingSelection:{ dateIdx:0, time:null, duration:60, players:4 },
+  paymentMethod:'visa',
+  notifRead: JSON.parse(localStorage.getItem('kourt_notif_read') || '[]')
+};
+
+function seedBookings(){
+  const now = new Date();
+  const future = new Date(now.getTime() + 2*86400000);
+  const past = new Date(now.getTime() - 6*86400000);
+  return [
+    {id:'KRT-829471', courtId:'t1', date:future.toISOString(), time:'18:00', duration:60, players:4, price:140, status:'confirmed'},
+    {id:'KRT-773310', courtId:'p1', date:past.toISOString(), time:'20:00', duration:90, players:4, price:270, status:'completed'}
+  ];
+}
+
+function t(key){ return DICT[state.lang][key] || DICT.ar[key] || key; }
+function courtName(c){ return c.name[state.lang]; }
+function courtCity(c){ return c.city[state.lang]; }
+function getCourt(id){ return COURTS.find(c=>c.id===id); }
+function fmtPrice(n){ return state.lang==='ar' ? (n.toLocaleString('ar')+' ر.س') : ('SAR '+n.toLocaleString('en')); }
+
+function saveState(){
+  localStorage.setItem('kourt_favorites', JSON.stringify(state.favorites));
+  localStorage.setItem('kourt_bookings', JSON.stringify(state.bookings));
+  localStorage.setItem('kourt_notif_read', JSON.stringify(state.notifRead));
+}
+
+function applyTranslations(){
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = state.lang==='ar' ? 'rtl' : 'ltr';
+  document.body.className = 'lang-'+state.lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    el.innerHTML = t(key);
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+    el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph')));
+  });
+  document.querySelectorAll('.lang-switch button').forEach(b=>{
+    b.classList.toggle('active', b.getAttribute('data-lang')===state.lang);
+  });
+  document.getElementById('heroTitle').innerHTML =
+    '<span class="hero-split-word" style="animation-delay:.05s">'+t('hero_title_1')+'</span><br>'+
+    '<span class="hero-split-word accent-word" style="animation-delay:.22s">'+t('hero_title_2')+'</span>';
+  document.getElementById('footerCopyright').textContent = '© 2026 Yousef. All rights reserved.';
+  localStorage.setItem('kourt_lang', state.lang);
+}
+
+function initThemeToggleCircle(x,y,cb){
+  const rv = document.getElementById('themeReveal');
+  const targetIsDark = !document.documentElement.classList.contains('dark');
+  rv.style.background = targetIsDark ? '#08090C' : '#F6F5F1';
+  const maxR = Math.hypot(Math.max(x,window.innerWidth-x), Math.max(y,window.innerHeight-y));
+  rv.style.clipPath = 'circle(0% at '+x+'px '+y+'px)';
+  rv.classList.add('animating');
+  requestAnimationFrame(()=>{
+    rv.style.clipPath = 'circle('+(maxR+40)+'px at '+x+'px '+y+'px)';
+  });
+  setTimeout(()=>{ cb(); },340);
+  setTimeout(()=>{
+    rv.classList.remove('animating');
+    rv.style.clipPath = 'circle(0% at '+x+'px '+y+'px)';
+  },700);
+}
+
+function setTheme(theme, evt){
+  const doSwitch = ()=>{
+    state.theme = theme;
+    document.documentElement.classList.toggle('dark', theme==='dark');
+    localStorage.setItem('kourt_theme', theme);
+    document.getElementById('settingsThemeSwitch').classList.toggle('on', theme==='dark');
+  };
+  if(evt && evt.clientX){
+    initThemeToggleCircle(evt.clientX, evt.clientY, doSwitch);
+  } else {
+    doSwitch();
+  }
+}
+
+function toast(msg, type='info'){
+  const stack = document.getElementById('toastStack');
+  const el = document.createElement('div');
+  el.className = 'toast '+type;
+  const icons = {
+    success:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+    info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="13"/><circle cx="12" cy="16.3" r="0.6" fill="currentColor"/></svg>',
+    error:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>'
+  };
+  el.innerHTML = '<div class="toast-icon">'+icons[type]+'</div><p>'+msg+'</p>';
+  stack.appendChild(el);
+  setTimeout(()=>{
+    el.classList.add('leaving');
+    setTimeout(()=>el.remove(),380);
+  },3400);
+}
+
+function navigate(page, params={}){
+  state.page = page;
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.main-nav a').forEach(a=>{
+    a.classList.toggle('active', a.getAttribute('data-nav')===page);
+  });
+  window.scrollTo({top:0, behavior:'instant' in window ? 'instant':'auto'});
+  closeMobileDrawer(); closeSearch(); closeNotif();
+
+  if(page==='courts'){
+    if(params.sport) state.currentSport = params.sport;
+    renderSportTabs(); renderCourtsPage();
+  }
+  if(page==='details' && params.id){
+    openCourtDetails(params.id);
+  }
+  if(page==='favorites'){ renderFavorites(); }
+  if(page==='bookings'){ renderBookingsPage(); }
+  if(page==='profile'){ renderProfilePage(); }
+  setTimeout(initScrollReveal, 60);
+}
+
+document.body.addEventListener('click', (e)=>{
+  const navEl = e.target.closest('[data-nav]');
+  if(navEl){
+    e.preventDefault();
+    const page = navEl.getAttribute('data-nav');
+    const sport = navEl.getAttribute('data-sport');
+    const id = navEl.getAttribute('data-id');
+    navigate(page, {sport, id});
+  }
+});
+
+function renderMarquee(){
+  const items = ['Padel','Tennis','Football','Basketball','Sports','Book Now','Kourt Premium'];
+  const arItems = ['بادل','تنس','كرة قدم','كرة سلة','رياضة','احجز الآن','Kourt بريميوم'];
+  const list = state.lang==='ar' ? arItems : items;
+  const html = list.concat(list).map(x=>'<span>'+x+'</span>').join('');
+  document.getElementById('marqueeTrack').innerHTML = html;
+}
+
+function renderCategories(){
+  const grid = document.getElementById('categoriesGrid');
+  grid.innerHTML = CATEGORIES.map(cat=>(
+    '<div class="cat-card" data-nav="courts" data-sport="'+cat.id+'">'+
+      '<img loading="lazy" src="'+cat.image+'" alt="'+cat.name[state.lang]+'">'+
+      '<div class="cat-glow"></div>'+
+      '<div class="cat-content">'+
+        '<div><h3>'+cat.name[state.lang]+'</h3><span>'+cat.sub[state.lang]+'</span></div>'+
+        '<div class="cat-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>'+
+      '</div>'+
+    '</div>'
+  )).join('');
+}
+
+function courtCardHTML(c, big){
+  const isFav = state.favorites.includes(c.id);
+  return (
+  '<div class="court-card'+(big?' big':'')+'" data-nav="details" data-id="'+c.id+'">'+
+    '<div class="court-media">'+
+      '<img loading="lazy" src="'+c.image+'" alt="'+courtName(c)+'">'+
+      (c.available ? '<div class="court-avail"><span class="pulse"></span>'+t('card_available_today')+'</div>' : '<div class="court-tag">'+t('card_unavailable')+'</div>')+
+      '<button class="heart-btn'+(isFav?' active':'')+'" data-fav-id="'+c.id+'" aria-label="favorite">'+
+        '<svg viewBox="0 0 24 24" fill="'+(isFav?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>'+
+      '</button>'+
+    '</div>'+
+    '<div class="court-body">'+
+      '<div class="court-top-row">'+
+        '<h4 class="court-name">'+courtName(c)+'</h4>'+
+        '<div class="court-rating"><svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9"/></svg>'+c.rating+'</div>'+
+      '</div>'+
+      '<div class="court-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>'+courtCity(c)+'</div>'+
+      '<div class="court-bottom-row">'+
+        '<div class="court-price">'+fmtPrice(c.price)+' <span>'+t('card_per_hour')+'</span></div>'+
+        '<div class="court-book-btn">'+t('card_book_now')+'</div>'+
+      '</div>'+
+    '</div>'+
+  '</div>');
+}
+
+function renderHomeCourts(){
+  const top = COURTS.filter(c=>c.rating>=4.6).slice(0,6);
+  document.getElementById('homeCourtsGrid').innerHTML = top.map((c,i)=>courtCardHTML(c, i===0)).join('');
+}
+
+function renderSportTabs(){
+  const tabs = [{id:'all',name:t('filter_sport_all')}].concat(CATEGORIES.map(c=>({id:c.id,name:c.name[state.lang]})));
+  document.getElementById('sportTabs').innerHTML = tabs.map(s=>
+    '<button class="chip'+(state.currentSport===s.id?' active':'')+'" data-sport-tab="'+s.id+'">'+s.name+'</button>'
+  ).join('');
+}
+
+function filteredCourts(){
+  return COURTS.filter(c=>{
+    if(state.currentSport!=='all' && c.sport!==state.currentSport) return false;
+    if(c.price > state.filters.price) return false;
+    if(c.rating < state.filters.rating) return false;
+    if(state.filters.location && courtCity(c)!==state.filters.location) return false;
+    if(state.filters.availableOnly && !c.available) return false;
+    return true;
+  });
+}
+
+function renderCourtsPage(){
+  const list = filteredCourts();
+  const grid = document.getElementById('courtsPageGrid');
+  if(list.length===0){
+    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><h3>'+t('search_no_results')+'</h3></div>';
+    return;
+  }
+  grid.innerHTML = list.map((c,i)=>courtCardHTML(c, i===0)).join('');
+  populateLocationFilter();
+}
+
+function populateLocationFilter(){
+  const sel = document.getElementById('locationFilter');
+  const current = sel.value;
+  sel.innerHTML = '<option value="">'+t('filter_all')+'</option>' + CITIES.map(city=>'<option value="'+city[state.lang]+'">'+city[state.lang]+'</option>').join('');
+  sel.value = current;
+}
+
+document.body.addEventListener('click', (e)=>{
+  const favBtn = e.target.closest('[data-fav-id]');
+  if(favBtn){
+    e.preventDefault(); e.stopPropagation();
+    toggleFavorite(favBtn.getAttribute('data-fav-id'), favBtn);
+  }
+});
+
+function toggleFavorite(id, btnEl){
+  const idx = state.favorites.indexOf(id);
+  if(idx>-1){
+    state.favorites.splice(idx,1);
+    if(btnEl) btnEl.classList.remove('active');
+    toast(t('toast_fav_removed'),'info');
+  } else {
+    state.favorites.push(id);
+    if(btnEl){
+      btnEl.classList.add('active');
+      btnEl.classList.remove('burst'); void btnEl.offsetWidth; btnEl.classList.add('burst');
+    }
+    toast(t('toast_fav_added'),'success');
+  }
+  document.querySelectorAll('[data-fav-id="'+id+'"]').forEach(b=>{
+    b.classList.toggle('active', state.favorites.includes(id));
+    const svg = b.querySelector('svg');
+    if(svg) svg.setAttribute('fill', state.favorites.includes(id) ? 'currentColor':'none');
+  });
+  saveState();
+  updateFavCountUI();
+  if(document.getElementById('detailsHeartBtn') === btnEl){}
+}
+
+function updateFavCountUI(){
+  const el = document.getElementById('profileFavCount');
+  if(el) el.textContent = state.favorites.length;
+}
+
+function renderFavorites(){
+  const grid = document.getElementById('favoritesGrid');
+  const empty = document.getElementById('favoritesEmpty');
+  const favCourts = COURTS.filter(c=>state.favorites.includes(c.id));
+  if(favCourts.length===0){
+    grid.style.display='none'; empty.style.display='flex';
+  } else {
+    grid.style.display='grid'; empty.style.display='none';
+    grid.innerHTML = favCourts.map((c,i)=>courtCardHTML(c,i===0)).join('');
+  }
+}
+
+const TAB_ICONS = {
+  padel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>'
+};
+
+function openCourtDetails(id){
+  const c = getCourt(id);
+  if(!c) return;
+  state.currentCourtId = id;
+  state.activeGalleryIdx = 0;
+  state.bookingSelection = {dateIdx:0, time:null, duration:60, players:4};
+  document.getElementById('crumbCurrent').textContent = courtName(c);
+  document.getElementById('detailsName').textContent = courtName(c);
+  document.getElementById('detailsRating').textContent = c.rating + ' ('+c.reviews+')';
+  document.getElementById('detailsLoc').textContent = courtCity(c);
+  document.getElementById('detailsDesc').textContent = c.desc[state.lang];
+  document.getElementById('detailsAvailBadge').innerHTML = c.available
+    ? '<span style="color:var(--live); display:flex; align-items:center; gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:var(--live);"></span>'+t('card_available_today')+'</span>'
+    : '<span style="color:var(--danger);">'+t('card_unavailable')+'</span>';
+  document.getElementById('bookingPrice').textContent = fmtPrice(c.price);
+
+  renderGallery(c);
+  const heartBtn = document.getElementById('detailsHeartBtn');
+  const isFav = state.favorites.includes(c.id);
+  heartBtn.classList.toggle('active', isFav);
+  heartBtn.querySelector('svg').setAttribute('fill', isFav?'currentColor':'none');
+  heartBtn.setAttribute('data-fav-id', c.id);
+
+  document.getElementById('amenityGrid').innerHTML = c.amenities[state.lang].map(a=>
+    '<div class="amenity-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'+a+'</div>'
+  ).join('');
+
+  document.getElementById('hoursList').innerHTML = t('weekday_short').map((d,i)=>
+    '<div class="hours-row"><span>'+d+'</span><span>'+c.hours+'</span></div>'
+  ).join('');
+
+  renderReviews(c);
+  renderRelated(c);
+  renderBookingDates();
+  renderTimeSlots();
+  renderDurationOptions();
+  document.getElementById('playersCount').textContent = state.bookingSelection.players;
+  updateBookingSummary();
+
+  document.querySelectorAll('.details-tabs button').forEach(b=>b.classList.remove('active'));
+  document.querySelector('.details-tabs button[data-tab="about"]').classList.add('active');
+  document.querySelectorAll('.detail-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelector('.detail-panel[data-panel="about"]').classList.add('active');
+}
+
+function renderGallery(c){
+  document.getElementById('galleryMainImg').src = c.gallery[0];
+  document.getElementById('galleryThumbs').innerHTML = c.gallery.map((g,i)=>
+    '<img loading="lazy" src="'+g+'" class="'+(i===0?'active':'')+'" data-gidx="'+i+'">'
+  ).join('');
+}
+
+document.getElementById('galleryThumbs').addEventListener('click',(e)=>{
+  const img = e.target.closest('img[data-gidx]');
+  if(!img) return;
+  const c = getCourt(state.currentCourtId);
+  const idx = +img.getAttribute('data-gidx');
+  document.getElementById('galleryMainImg').src = c.gallery[idx];
+  document.querySelectorAll('.gallery-thumbs img').forEach(t=>t.classList.remove('active'));
+  img.classList.add('active');
+});
+
+function renderReviews(c){
+  const names = state.lang==='ar' ? ['سارة العتيبي','محمد القحطاني','نورة الدوسري'] : ['Sarah A.','Mohammed Q.','Noura D.'];
+  const texts = state.lang==='ar' ? [
+    'تجربة رائعة، الملعب نظيف جدًا والحجز كان سهلًا للغاية.',
+    'مكان ممتاز والخدمة احترافية، سأعود بالتأكيد.',
+    'إضاءة ممتازة وأجواء هادئة، أنصح به بشدة.'
+  ] : [
+    'Amazing experience, the court was spotless and booking was super easy.',
+    'Excellent place with professional service, will definitely come back.',
+    'Great lighting and a calm atmosphere, highly recommend it.'
+  ];
+  document.getElementById('reviewsList').innerHTML = names.map((n,i)=>
+    '<div class="review-card"><div class="review-top"><div class="review-user"><div class="review-avatar">'+n.charAt(0)+'</div>'+n+'</div><div class="review-stars">★★★★★</div></div><p>'+texts[i]+'</p></div>'
+  ).join('');
+}
+
+function renderRelated(c){
+  const related = COURTS.filter(x=>x.sport===c.sport && x.id!==c.id).slice(0,3);
+  document.getElementById('relatedGrid').innerHTML = related.map(r=>courtCardHTML(r,false)).join('');
+}
+
+document.querySelector('.details-tabs').addEventListener('click',(e)=>{
+  const btn = e.target.closest('button[data-tab]');
+  if(!btn) return;
+  document.querySelectorAll('.details-tabs button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const tab = btn.getAttribute('data-tab');
+  document.querySelectorAll('.detail-panel').forEach(p=>p.classList.toggle('active', p.getAttribute('data-panel')===tab));
+});
+
+function renderBookingDates(){
+  const row = document.getElementById('dateChipRow');
+  const days = [];
+  const now = new Date();
+  for(let i=0;i<7;i++){
+    const d = new Date(now.getTime() + i*86400000);
+    days.push(d);
+  }
+  row.innerHTML = days.map((d,i)=>
+    '<div class="date-chip'+(i===state.bookingSelection.dateIdx?' active':'')+'" data-dateidx="'+i+'"><span>'+t('weekday_short')[d.getDay()]+'</span><b>'+d.getDate()+'</b></div>'
+  ).join('');
+}
+
+document.getElementById('dateChipRow').addEventListener('click',(e)=>{
+  const chip = e.target.closest('.date-chip');
+  if(!chip) return;
+  document.querySelectorAll('.date-chip').forEach(c=>c.classList.remove('active'));
+  chip.classList.add('active');
+  state.bookingSelection.dateIdx = +chip.getAttribute('data-dateidx');
+  renderTimeSlots();
+});
+
+function renderTimeSlots(){
+  const slots = ['08:00','09:00','10:00','11:00','14:00','15:00','16:00','18:00','19:00','20:00','21:00','22:00'];
+  const disabledSet = new Set(['10:00','16:00','21:00']);
+  const grid = document.getElementById('timeGrid');
+  grid.innerHTML = slots.map(s=>
+    '<div class="time-slot'+(disabledSet.has(s)?' disabled':'')+(state.bookingSelection.time===s?' active':'')+'" data-time="'+s+'">'+s+'</div>'
+  ).join('');
+  if(!state.bookingSelection.time || disabledSet.has(state.bookingSelection.time)){
+    const first = slots.find(s=>!disabledSet.has(s));
+    state.bookingSelection.time = first;
+    grid.querySelectorAll('.time-slot').forEach(el=>el.classList.toggle('active', el.getAttribute('data-time')===first));
+  }
+}
+
+document.getElementById('timeGrid').addEventListener('click',(e)=>{
+  const slot = e.target.closest('.time-slot');
+  if(!slot || slot.classList.contains('disabled')) return;
+  document.querySelectorAll('.time-slot').forEach(s=>s.classList.remove('active'));
+  slot.classList.add('active');
+  state.bookingSelection.time = slot.getAttribute('data-time');
+  updateBookingSummary();
+});
+
+function renderDurationOptions(){
+  const opts = [60,90,120];
+  document.getElementById('durationRow').innerHTML = opts.map(o=>
+    '<button class="opt-pill'+(state.bookingSelection.duration===o?' active':'')+'" data-dur="'+o+'">'+o+' '+(state.lang==='ar'?'د':'m')+'</button>'
+  ).join('');
+}
+
+document.getElementById('durationRow').addEventListener('click',(e)=>{
+  const btn = e.target.closest('[data-dur]');
+  if(!btn) return;
+  document.querySelectorAll('#durationRow .opt-pill').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  state.bookingSelection.duration = +btn.getAttribute('data-dur');
+  updateBookingSummary();
+});
+
+document.getElementById('playersMinus').addEventListener('click',()=>{
+  if(state.bookingSelection.players>2){ state.bookingSelection.players--; document.getElementById('playersCount').textContent = state.bookingSelection.players; updateBookingSummary(); }
+});
+document.getElementById('playersPlus').addEventListener('click',()=>{
+  if(state.bookingSelection.players<12){ state.bookingSelection.players++; document.getElementById('playersCount').textContent = state.bookingSelection.players; updateBookingSummary(); }
+});
+
+function updateBookingSummary(){
+  const c = getCourt(state.currentCourtId);
+  if(!c) return;
+  const hours = state.bookingSelection.duration/60;
+  const base = Math.round(c.price*hours);
+  const service = Math.round(base*0.08);
+  const total = base+service;
+  document.getElementById('sumBase').textContent = fmtPrice(c.price);
+  document.getElementById('sumDuration').textContent = state.bookingSelection.duration+' '+(state.lang==='ar'?'دقيقة':'min');
+  document.getElementById('sumService').textContent = fmtPrice(service);
+  document.getElementById('sumTotal').textContent = fmtPrice(total);
+}
+
+document.getElementById('continueToPaymentBtn').addEventListener('click',()=>{
+  const c = getCourt(state.currentCourtId);
+  if(!c || !state.bookingSelection.time){ toast(t('toast_card_invalid'),'error'); return; }
+  const hours = state.bookingSelection.duration/60;
+  const base = Math.round(c.price*hours);
+  const service = Math.round(base*0.08);
+  const total = base+service;
+  const now = new Date();
+  const date = new Date(now.getTime() + state.bookingSelection.dateIdx*86400000);
+  state.pendingBooking = {
+    courtId:c.id, date:date.toISOString(), time:state.bookingSelection.time, duration:state.bookingSelection.duration,
+    players:state.bookingSelection.players, base, service, total
+  };
+  renderPaymentSummary();
+  navigate('payment');
+});
+
+function fmtDate(iso){
+  const d = new Date(iso);
+  return d.getDate()+' '+t('month_short')[d.getMonth()]+' '+d.getFullYear();
+}
+
+function renderPaymentSummary(){
+  const pb = state.pendingBooking;
+  const c = getCourt(pb.courtId);
+  document.getElementById('paySummaryImg').src = c.image;
+  document.getElementById('paySummaryName').textContent = courtName(c);
+  document.getElementById('paySumDate').textContent = fmtDate(pb.date);
+  document.getElementById('paySumTime').textContent = pb.time;
+  document.getElementById('paySumDuration').textContent = pb.duration+' '+(state.lang==='ar'?'دقيقة':'min');
+  document.getElementById('paySumPrice').textContent = fmtPrice(pb.base);
+  document.getElementById('paySumService').textContent = fmtPrice(pb.service);
+  document.getElementById('paySumTotal').textContent = fmtPrice(pb.total);
+  document.getElementById('paymentFormWrap').style.display='block';
+  document.getElementById('successScreen').style.display='none';
+}
+
+document.getElementById('methodTabs').addEventListener('click',(e)=>{
+  const btn = e.target.closest('.method-tab');
+  if(!btn) return;
+  document.querySelectorAll('.method-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  state.paymentMethod = btn.getAttribute('data-method');
+  document.getElementById('cardVisualWrap').style.display = (state.paymentMethod==='applepay') ? 'none' : 'block';
+});
+
+const cardNumberInput = document.getElementById('cardNumberInput');
+cardNumberInput.addEventListener('input',(e)=>{
+  let v = e.target.value.replace(/\D/g,'').slice(0,16);
+  v = v.replace(/(.{4})/g,'$1 ').trim();
+  e.target.value = v;
+  document.getElementById('cardVisualNum').textContent = v.padEnd(19,'•').replace(/(.{4})(?=.)/g,'$1 ').trim() || '•••• •••• •••• ••••';
+});
+document.getElementById('cardHolderInput').addEventListener('input',(e)=>{
+  document.getElementById('cardVisualHolder').textContent = e.target.value.toUpperCase() || 'YOUR NAME';
+});
+document.getElementById('cardExpiryInput').addEventListener('input',(e)=>{
+  let v = e.target.value.replace(/\D/g,'').slice(0,4);
+  if(v.length>=3) v = v.slice(0,2)+'/'+v.slice(2);
+  e.target.value = v;
+  document.getElementById('cardVisualExp').textContent = v || 'MM/YY';
+});
+document.getElementById('cardCvvInput').addEventListener('input',(e)=>{
+  e.target.value = e.target.value.replace(/\D/g,'').slice(0,4);
+});
+
+document.getElementById('confirmPaymentBtn').addEventListener('click',()=>{
+  if(state.paymentMethod!=='applepay'){
+    const num = cardNumberInput.value.replace(/\s/g,'');
+    const holder = document.getElementById('cardHolderInput').value.trim();
+    const exp = document.getElementById('cardExpiryInput').value;
+    const cvv = document.getElementById('cardCvvInput').value;
+    if(num.length<16 || !holder || exp.length<5 || cvv.length<3){
+      toast(t('toast_card_invalid'),'error');
+      return;
+    }
+  }
+  const overlay = document.getElementById('loadingOverlay');
+  overlay.classList.add('show');
+  setTimeout(()=>{
+    overlay.classList.remove('show');
+    completeBooking();
+  },1900);
+});
+
+function completeBooking(){
+  const pb = state.pendingBooking;
+  const bookingId = 'KRT-'+Math.floor(100000+Math.random()*899999);
+  state.bookings.unshift({
+    id:bookingId, courtId:pb.courtId, date:pb.date, time:pb.time, duration:pb.duration, players:pb.players, price:pb.total, status:'confirmed'
+  });
+  saveState();
+  addNotification(t('notif_1_title'), t('notif_1_body'));
+  document.getElementById('bookingIdVal').textContent = bookingId;
+  document.getElementById('paymentFormWrap').style.display='none';
+  document.getElementById('successScreen').style.display='flex';
+  toast(t('toast_booking_confirmed'),'success');
+  cardNumberInput.value=''; document.getElementById('cardHolderInput').value=''; document.getElementById('cardExpiryInput').value=''; document.getElementById('cardCvvInput').value='';
+  document.getElementById('cardVisualNum').textContent = '•••• •••• •••• ••••';
+  document.getElementById('cardVisualHolder').textContent = 'YOUR NAME';
+  document.getElementById('cardVisualExp').textContent = 'MM/YY';
+}
+
+function statusLabel(s){
+  return s==='confirmed'? t('status_confirmed') : s==='completed' ? t('status_completed') : t('status_cancelled');
+}
+
+function bookingRowHTML(b){
+  const c = getCourt(b.courtId);
+  if(!c) return '';
+  return (
+  '<div class="booking-row-card">'+
+    '<img src="'+c.image+'" alt="'+courtName(c)+'">'+
+    '<div class="booking-row-info">'+
+      '<h4>'+courtName(c)+'</h4>'+
+      '<div class="booking-row-meta">'+
+        '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>'+fmtDate(b.date)+'</span>'+
+        '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 16 14"/></svg>'+b.time+'</span>'+
+        '<span>'+fmtPrice(b.price)+'</span>'+
+      '</div>'+
+    '</div>'+
+    '<span class="status-pill '+b.status+'">'+statusLabel(b.status)+'</span>'+
+    '<button class="btn btn-ghost btn-sm" data-nav="details" data-id="'+c.id+'">'+t('booking_view_details')+'</button>'+
+  '</div>');
+}
+
+let bookingsFilter = 'upcoming';
+function renderBookingsPage(){
+  const now = new Date();
+  const list = state.bookings.filter(b=> bookingsFilter==='upcoming' ? new Date(b.date)>=now && b.status!=='cancelled' : (new Date(b.date)<now || b.status==='completed'));
+  const wrap = document.getElementById('bookingsList');
+  const empty = document.getElementById('bookingsEmpty');
+  if(list.length===0){ wrap.style.display='none'; empty.style.display='flex'; }
+  else { wrap.style.display='flex'; empty.style.display='none'; wrap.innerHTML = list.map(bookingRowHTML).join(''); }
+}
+
+document.querySelector('.booking-tabs').addEventListener('click',(e)=>{
+  const btn = e.target.closest('[data-btab]');
+  if(!btn) return;
+  document.querySelectorAll('.booking-tabs button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  bookingsFilter = btn.getAttribute('data-btab');
+  renderBookingsPage();
+});
+
+function renderProfilePage(){
+  document.getElementById('profileBookingsCount').textContent = state.bookings.length;
+  updateFavCountUI();
+  document.getElementById('profileBookingsList').innerHTML = state.bookings.map(bookingRowHTML).join('') ||
+    '<p style="color:var(--text-mute);">'+t('bookings_empty_title')+'</p>';
+}
+
+document.querySelector('.profile-tabs').addEventListener('click',(e)=>{
+  const btn = e.target.closest('[data-ptab]');
+  if(!btn) return;
+  document.querySelectorAll('.profile-tabs button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const tab = btn.getAttribute('data-ptab');
+  document.querySelectorAll('.profile-panel').forEach(p=>p.classList.toggle('active', p.getAttribute('data-ppanel')===tab));
+});
+
+document.getElementById('saveProfileBtn').addEventListener('click',()=>{
+  toast(t('toast_profile_saved'),'success');
+});
+document.getElementById('logoutBtn').addEventListener('click',()=>{
+  toast(t('toast_logout'),'info');
+});
+
+document.getElementById('settingsThemeSwitch').addEventListener('click',(e)=>{
+  setTheme(state.theme==='dark'?'light':'dark', e);
+});
+
+const NOTIFICATIONS_BASE = [
+  {id:'n1', key:'notif_1', icon:'check', time:'time_ago_now'},
+  {id:'n2', key:'notif_2', icon:'clock', time:'time_ago_1h'},
+  {id:'n3', key:'notif_3', icon:'tag', time:'time_ago_3h'},
+  {id:'n4', key:'notif_4', icon:'trophy', time:'time_ago_1d'}
+];
+const NOTIF_ICONS = {
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 16 14"/></svg>',
+  tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 12.4l-8-8H4v8.6l8 8a2 2 0 0 0 2.8 0l5.8-5.8a2 2 0 0 0 0-2.8z"/><circle cx="8.5" cy="8.5" r="1.2"/></svg>',
+  trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4z"/><path d="M7 5H4a3 3 0 0 0 3 5M17 5h3a3 3 0 0 1-3 5"/></svg>'
+};
+let extraNotifAdded = [];
+
+function addNotification(title, body){
+  extraNotifAdded.unshift({id:'e'+Date.now(), title, body, icon:'check', timeLabel:t('time_ago_now')});
+  renderNotifications();
+  updateNotifDot();
+}
+
+function renderNotifications(){
+  const items = NOTIFICATIONS_BASE.map(n=>({
+    id:n.id, title:t(n.key+'_title'), body:t(n.key+'_body'), icon:n.icon, timeLabel:t(n.time)
+  })).concat(extraNotifAdded);
+  document.getElementById('notifList').innerHTML = items.map(n=>
+    '<div class="notif-item'+(state.notifRead.includes(n.id)?'':' unread')+'" data-notifid="'+n.id+'">'+
+      '<div class="notif-icon">'+NOTIF_ICONS[n.icon]+'</div>'+
+      '<div class="notif-text"><h5>'+n.title+'</h5><p>'+n.body+'</p><span>'+n.timeLabel+'</span></div>'+
+    '</div>'
+  ).join('');
+  updateNotifDot(items);
+}
+
+function updateNotifDot(items){
+  items = items || NOTIFICATIONS_BASE.concat(extraNotifAdded);
+  const hasUnread = items.some(n=>!state.notifRead.includes(n.id));
+  document.getElementById('notifDot').style.display = hasUnread ? 'block':'none';
+}
+
+document.getElementById('notifList').addEventListener('click',(e)=>{
+  const item = e.target.closest('.notif-item');
+  if(!item) return;
+  const id = item.getAttribute('data-notifid');
+  if(!state.notifRead.includes(id)){ state.notifRead.push(id); saveState(); }
+  item.classList.remove('unread');
+  updateNotifDot();
+});
+
+function openNotif(){
+  document.getElementById('notifPanel').classList.add('open');
+}
+function closeNotif(){
+  document.getElementById('notifPanel').classList.remove('open');
+}
+document.getElementById('notifBtn').addEventListener('click',(e)=>{
+  e.stopPropagation();
+  document.getElementById('notifPanel').classList.contains('open') ? closeNotif() : openNotif();
+});
+document.getElementById('notifCloseBtn').addEventListener('click', closeNotif);
+document.addEventListener('click',(e)=>{
+  const panel = document.getElementById('notifPanel');
+  if(panel.classList.contains('open') && !panel.contains(e.target) && e.target.id!=='notifBtn'){
+    closeNotif();
+  }
+});
+
+function openSearch(){
+  document.getElementById('searchOverlay').classList.add('open');
+  populateSearchFields();
+  renderSearchResults('');
+  setTimeout(()=>document.getElementById('searchInput').focus(),350);
+}
+function closeSearch(){
+  document.getElementById('searchOverlay').classList.remove('open');
+}
+document.getElementById('searchBtn').addEventListener('click', openSearch);
+document.getElementById('searchCloseBtn').addEventListener('click', closeSearch);
+document.getElementById('searchOverlayBg').addEventListener('click', closeSearch);
+document.addEventListener('keydown',(e)=>{ if(e.key==='Escape'){ closeSearch(); closeNotif(); closeMobileDrawer(); }});
+
+function populateSearchFields(){
+  const citySel = document.getElementById('searchCity');
+  citySel.innerHTML = '<option value="">'+t('filter_all')+'</option>' + CITIES.map(c=>'<option value="'+c[state.lang]+'">'+c[state.lang]+'</option>').join('');
+  const sportSel = document.getElementById('searchSport');
+  sportSel.innerHTML = '<option value="">'+t('filter_all')+'</option>' + CATEGORIES.map(c=>'<option value="'+c.id+'">'+c.name[state.lang]+'</option>').join('');
+  document.getElementById('searchQuickTags').innerHTML = CATEGORIES.map(c=>
+    '<button class="chip" data-quicksport="'+c.id+'">'+c.name[state.lang]+'</button>'
+  ).join('');
+}
+
+function runSearch(){
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const city = document.getElementById('searchCity').value;
+  const sport = document.getElementById('searchSport').value;
+  const results = COURTS.filter(c=>{
+    const matchesQ = !q || courtName(c).toLowerCase().includes(q) || courtCity(c).toLowerCase().includes(q);
+    const matchesCity = !city || courtCity(c)===city;
+    const matchesSport = !sport || c.sport===sport;
+    return matchesQ && matchesCity && matchesSport;
+  });
+  renderSearchResultsList(results);
+}
+function renderSearchResults(q){ runSearch(); }
+function renderSearchResultsList(results){
+  const list = document.getElementById('searchResultsList');
+  if(results.length===0){
+    list.innerHTML = '<div class="search-empty">'+t('search_no_results')+'</div>';
+    return;
+  }
+  list.innerHTML = results.slice(0,8).map(c=>
+    '<div class="search-result-item" data-nav="details" data-id="'+c.id+'">'+
+      '<img src="'+c.image+'" alt="'+courtName(c)+'">'+
+      '<div class="search-result-info"><h4>'+courtName(c)+'</h4><p>'+courtCity(c)+' · '+fmtPrice(c.price)+'</p></div>'+
+    '</div>'
+  ).join('');
+}
+document.getElementById('searchInput').addEventListener('input', runSearch);
+document.getElementById('searchCity').addEventListener('change', runSearch);
+document.getElementById('searchSport').addEventListener('change', runSearch);
+document.getElementById('searchDate').addEventListener('change', runSearch);
+document.getElementById('searchQuickTags').addEventListener('click',(e)=>{
+  const btn = e.target.closest('[data-quicksport]');
+  if(!btn) return;
+  document.querySelectorAll('#searchQuickTags .chip').forEach(c=>c.classList.remove('active'));
+  const sport = btn.getAttribute('data-quicksport');
+  const already = btn.classList.contains('active');
+  document.getElementById('searchSport').value = already ? '' : sport;
+  if(!already) btn.classList.add('active');
+  runSearch();
+});
+
+function openMobileDrawer(){ document.getElementById('mobileDrawer').classList.add('open'); }
+function closeMobileDrawer(){ document.getElementById('mobileDrawer').classList.remove('open'); }
+document.getElementById('burgerBtn').addEventListener('click', openMobileDrawer);
+document.getElementById('mobileDrawerClose').addEventListener('click', closeMobileDrawer);
+document.getElementById('mobileDrawerBg').addEventListener('click', closeMobileDrawer);
+
+document.getElementById('filterToggleBtn').addEventListener('click',()=>{
+  document.getElementById('filtersPanel').classList.toggle('open');
+});
+document.getElementById('sportTabs').addEventListener('click',(e)=>{
+  const btn = e.target.closest('[data-sport-tab]');
+  if(!btn) return;
+  state.currentSport = btn.getAttribute('data-sport-tab');
+  renderSportTabs();
+  renderCourtsPage();
+});
+document.getElementById('priceRange').addEventListener('input',(e)=>{
+  document.getElementById('priceRangeVal').textContent = e.target.value;
+});
+document.getElementById('ratingFilter').addEventListener('click',(e)=>{
+  const btn = e.target.closest('button');
+  if(!btn) return;
+  document.querySelectorAll('#ratingFilter button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+});
+document.getElementById('availSwitch').addEventListener('click',function(){
+  this.classList.toggle('on');
+});
+document.getElementById('applyFiltersBtn').addEventListener('click',()=>{
+  state.filters.price = +document.getElementById('priceRange').value;
+  state.filters.rating = +document.querySelector('#ratingFilter button.active').getAttribute('data-r');
+  state.filters.location = document.getElementById('locationFilter').value;
+  state.filters.availableOnly = document.getElementById('availSwitch').classList.contains('on');
+  renderCourtsPage();
+  document.getElementById('filtersPanel').classList.remove('open');
+});
+document.getElementById('resetFiltersBtn').addEventListener('click',()=>{
+  state.filters = {price:450, rating:0, location:'', availableOnly:false};
+  document.getElementById('priceRange').value = 450;
+  document.getElementById('priceRangeVal').textContent = 450;
+  document.querySelectorAll('#ratingFilter button').forEach(b=>b.classList.remove('active'));
+  document.querySelector('#ratingFilter button[data-r="0"]').classList.add('active');
+  document.getElementById('locationFilter').value='';
+  document.getElementById('availSwitch').classList.remove('on');
+  renderCourtsPage();
+});
+
+document.querySelectorAll('.lang-switch').forEach(sw=>{
+  sw.addEventListener('click',(e)=>{
+    const btn = e.target.closest('[data-lang]');
+    if(!btn) return;
+    const lang = btn.getAttribute('data-lang');
+    if(lang===state.lang) return;
+    document.body.style.opacity='0'; document.body.style.filter='blur(6px)';
+    document.body.style.transition='opacity .3s ease, filter .3s ease';
+    setTimeout(()=>{
+      state.lang = lang;
+      fullRerender();
+      document.body.style.opacity='1'; document.body.style.filter='blur(0)';
+      toast(t('toast_lang_changed'),'info');
+    },260);
+  });
+});
+
+document.getElementById('themeToggle').addEventListener('click',(e)=>{
+  setTheme(state.theme==='dark' ? 'light':'dark', e);
+});
+
+let lastScroll = 0;
+window.addEventListener('scroll',()=>{
+  const header = document.getElementById('siteHeader');
+  header.classList.toggle('scrolled', window.scrollY>30);
+});
+
+function initScrollReveal(){
+  const els = document.querySelectorAll('[data-reveal]:not(.revealed)');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach((entry,i)=>{
+      if(entry.isIntersecting){
+        setTimeout(()=>entry.target.classList.add('revealed'), (i%4)*90);
+        io.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.12});
+  els.forEach(el=>io.observe(el));
+}
+
+function markCardsRevealable(){
+  document.querySelectorAll('.court-card, .cat-card').forEach((el,i)=>{
+    if(!el.hasAttribute('data-reveal')){
+      el.setAttribute('data-reveal','scale');
+    }
+  });
+}
+
+function fullRerender(){
+  applyTranslations();
+  renderMarquee();
+  renderCategories();
+  renderHomeCourts();
+  renderSportTabs();
+  renderCourtsPage();
+  renderFavorites();
+  renderBookingsPage();
+  renderProfilePage();
+  renderNotifications();
+  populateSearchFields();
+  if(state.currentCourtId && state.page==='details'){ openCourtDetails(state.currentCourtId); }
+  markCardsRevealable();
+  initScrollReveal();
+}
+
+function init(){
+  document.documentElement.classList.toggle('dark', state.theme==='dark');
+  document.getElementById('settingsThemeSwitch').classList.toggle('on', state.theme==='dark');
+  fullRerender();
+  navigate('home');
+}
+init();
+</script>
+</body>
+</html>
